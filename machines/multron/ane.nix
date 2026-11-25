@@ -55,7 +55,9 @@ let
         EOF
       '';
 
-  firmware = pkgs.runCommand "ane-firmware" { } ''
+  # Kept uncompressed: omarchy-ane-check pins the raw image under
+  # firmware_class.path, so a .zst copy reads as missing.
+  firmware = pkgs.runCommand "ane-firmware" { passthru.compressFirmware = false; } ''
     install -Dm644 ${firmwareBlob} $out/lib/firmware/apple/ane/t602x_ane0_fw_selene_rc4x.macho
   '';
 
@@ -80,12 +82,6 @@ in
 {
   boot = {
     extraModulePackages = [ module ];
-    # Research driver: load by hand (modprobe ane_t6021) until it has proven
-    # itself on this machine.
-    blacklistedKernelModules = [ "ane_t6021" ];
-    # boot.bin is shared by every generation, so a bad device tree cannot be
-    # rolled back from the boot menu. Recovery: from macOS/recoveryOS copy
-    # m1n1/boot-stock.bin over m1n1/boot.bin on the EFI partition.
     loader.systemd-boot.extraFiles = {
       "m1n1/boot.bin" = lib.mkForce bootBin;
       "m1n1/boot-stock.bin" = config.system.build.m1n1;

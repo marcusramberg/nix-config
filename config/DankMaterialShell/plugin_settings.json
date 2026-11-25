@@ -37,9 +37,7 @@
         "name": "Kagi",
         "icon": "material:search",
         "url": "https://kagi.com/search?q=%sk",
-        "keywords": [
-          "k"
-        ]
+        "keywords": ["k"]
       }
     ]
   },

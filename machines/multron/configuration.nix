@@ -8,8 +8,10 @@
 {
   imports = [
     # Include the results of the hardware scan.
+    ../../nixos/llama-swap.nix
     ./hardware-configuration.nix
     ./ane.nix
+    ./honeykrisp.nix
   ];
 
   age.secrets.email-password = {
@@ -46,6 +48,7 @@
     # crafts
     photocraft
     lightcraft
+    filmcraft
     vectorcraft
   ];
 
@@ -169,13 +172,13 @@
     blueman.enable = true;
     displayManager.sddm.enableHidpi = true;
     libinput.enable = true;
-    ollama = {
-      enable = true;
-      package = pkgs.ollama-vulkan;
-      environmentVariables = {
-        OLLAMA_CONTEXT_LENGTH = "32400";
-      };
-    };
+    # ollama = {
+    #   enable = true;
+    #   package = pkgs.ollama-vulkan;
+    #   environmentVariables = {
+    #     OLLAMA_CONTEXT_LENGTH = "32400";
+    #   };
+    # };
     pipewire = {
       enable = true;
       pulse.enable = true;
@@ -196,7 +199,6 @@
     };
     xserver = {
       dpi = 140;
-      xkb.variant = lib.mkForce "mac-iso";
     };
     woodpecker-agents.agents = {
       studio = {
@@ -269,6 +271,23 @@
       RemainAfterExit = true;
       ExecStart = "${pkgs.ethtool}/bin/ethtool -K end0 tx-udp-segmentation off generic-segmentation-offload off";
     };
+  };
+
+  # Unlock the top P-core states (3360-3504 MHz), which asahi leaves off by
+  # default. Only reachable with a few cores per cluster busy, so it helps
+  # lightly threaded work and does nothing for all-core builds.
+  # The driver is a module udev loads on its own schedule; loading it via
+  # modules-load makes the boost knob exist before the service runs.
+  boot.kernelModules = [ "apple_soc_cpufreq" ];
+  systemd.services.cpufreq-boost = {
+    description = "Enable cpufreq boost states";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "systemd-modules-load.service" ];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+    };
+    script = "echo 1 > /sys/devices/system/cpu/cpufreq/boost";
   };
 
   # Do NOT change this value unless you have manually inspected all the changes it would make to your configuration,
