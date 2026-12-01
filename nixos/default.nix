@@ -164,7 +164,7 @@
       in
       _: {
         inherit (nixpkgs-small)
-          gradient
+          solidcraft
           ;
       };
   };

@@ -45,10 +45,13 @@
     asahi-wifisync
     box64
     music-assistant-desktop
+    orca-slicer
+
     # crafts
-    photocraft
-    lightcraft
     filmcraft
+    lightcraft
+    photocraft
+    solidcraft
     vectorcraft
   ];
 
