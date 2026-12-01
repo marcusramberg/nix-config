@@ -121,9 +121,9 @@
         {
           "id": "focusedWindow",
           "enabled": true,
-          "focusedWindowCompactMode": false,
           "focusedWindowShowIcon": true,
-          "focusedWindowSize": 1
+          "focusedWindowSize": 1,
+          "focusedWindowShowAppName": true
         }
       ],
       "centerWidgets": [
@@ -151,8 +151,17 @@
           "enabled": true
         },
         {
-          "id": "cpuUsage",
-          "enabled": true
+          "id": "sysmon",
+          "enabled": true,
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "usage"
+              ]
+            }
+          ]
         },
         {
           "id": "notificationButton",
@@ -219,26 +228,55 @@
         "transparency": 0.8,
         "colorMode": "primary",
         "customColor": "#ffffff",
-        "showCpu": true,
-        "showCpuGraph": true,
-        "showCpuTemp": true,
-        "showGpuTemp": false,
-        "gpuPciId": "",
-        "showMemory": true,
-        "showMemoryGraph": true,
-        "showNetwork": true,
-        "showNetworkGraph": true,
-        "showDisk": true,
         "showTopProcesses": false,
         "topProcessCount": 3,
         "topProcessSortBy": "cpu",
-        "layoutMode": "auto",
         "graphInterval": 60,
         "displayPreferences": [
           "all"
         ],
         "showOnOverviewOnly": false,
-        "showOnOverlay": true
+        "showOnOverlay": true,
+        "metrics": [
+          {
+            "device": "cpu",
+            "vals": [
+              "usage",
+              "temp"
+            ],
+            "graph": true,
+            "on": true
+          },
+          {
+            "device": "memory",
+            "vals": [
+              "used"
+            ],
+            "graph": true,
+            "on": true
+          },
+          {
+            "device": "net",
+            "vals": [
+              "down",
+              "up"
+            ],
+            "graph": true,
+            "on": true
+          },
+          {
+            "device": "disk",
+            "vals": [
+              "read",
+              "write",
+              "space"
+            ],
+            "graph": true,
+            "on": true
+          }
+        ],
+        "layout": "tiles",
+        "style": "icon"
       }
     }
   ],
@@ -273,7 +311,7 @@
   "frameBarSize": 35,
   "frameShowOnOverview": true,
   "frameCloseGaps": false,
-  "configVersion": 42,
+  "configVersion": 49,
   "blurBorderEnabled": true,
   "dockConfigs": [
     {
@@ -300,10 +338,12 @@
       "smartAutoHide": false,
       "useOverlayLayer": false,
       "editOnRightClick": false,
+      "showEditWidgetsInContextMenu": true,
       "showOnFullscreen": false,
       "openOnOverview": false,
       "groupByApp": false,
       "separatePinnedAndRunningApps": false,
+      "showRunningApps": true,
       "restoreSpecialWorkspaceOnClick": false,
       "isolateDisplays": false,
       "indicatorStyle": "circle",
@@ -539,5 +579,6 @@
   "density": "compact",
   "mangoLayoutRadiusOverride": 6,
   "mangoLayoutBorderSize": 1,
-  "keyboardVariants": ""
+  "keyboardVariants": "",
+  "motionDuration": 0
 }

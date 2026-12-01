@@ -6,22 +6,20 @@ return {
     org_directory = "~/org",
     agenda_files = { "~/org/**/*.org" },
     default_notes_file = "~/org/refile.org",
+    extensions = {
+      cli = { install_dir = "~/bin/" },
+      present = { width = 90 },
+      quickadd = true,
+      super_agenda = {
+        groups = {
+          { name = "Today", time_grid = true, date = "today" },
+          { name = "Important", priority = "A" },
+          { name = "Due soon", deadline = "future", order = 2 },
+          { name = "Work", tag = { "work", "office" }, order = 1 },
+          { discard = { tag = "someday" } },
+          { auto_category = true, order = 9 },
+        },
+      },
+    },
   },
-  -- {
-  --   "nvim-orgmode/orgmode",
-  --   dependencies = {
-  --     { "akinsho/org-bullets.nvim" },
-  --   },
-  --   event = "VeryLazy",
-  --   ft = { "org" },
-  --   config = function()
-  --     -- Setup orgmode
-  --     require("orgmode").setup({
-  --       org_agenda_files = "~/org/**/*",
-  --       org_default_notes_file = "~/org/refile.org",
-  --     })
-  --
-  --     require("org-bullets").setup()
-  --   end,
-  -- },
 }

@@ -37,7 +37,9 @@
         "name": "Kagi",
         "icon": "material:search",
         "url": "https://kagi.com/search?q=%sk",
-        "keywords": ["k"]
+        "keywords": [
+          "k"
+        ]
       }
     ]
   },
@@ -80,7 +82,7 @@
   },
   "dankKDEConnect": {
     "enabled": true,
-    "selectedDeviceId": "99917c74b63749c2af6a85cb3d0da81e"
+    "selectedDeviceId": "355bb91a87ee41ffaa8cf95a0a1a442c"
   },
   "tailscale": {
     "enabled": true
