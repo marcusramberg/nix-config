@@ -1,5 +1,6 @@
 {
   lib,
+  pkgs,
   user,
   config,
   osConfig,
@@ -25,6 +26,20 @@ in
   );
 
   home.file = {
+    # HM's own hook fails on a stale DISPLAY, aborting activation before reloadSystemd.
+    ${config.xresources.path} =
+      lib.mkIf
+        (
+          (config.xresources.properties != null && config.xresources.properties != { })
+          || config.xresources.extraConfig != ""
+        )
+        {
+          onChange = lib.mkForce ''
+            if [[ -v DISPLAY ]]; then
+              ${lib.getExe pkgs.xrdb} -merge ${config.xresources.path} || true
+            fi
+          '';
+        };
     ".config/wezterm" = {
       source = ../config/wezterm;
       recursive = true;
