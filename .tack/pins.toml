@@ -1,0 +1,258 @@
+# tack pins
+# edit by hand or with tack add / rm / alias
+# nix reads pins.lock.json
+# this file drives tack update
+
+# shorturl schemes
+# scheme rest expands rest into {path}
+[shorturls]
+gh = "github:{path}"
+cb = "git+https://code.bas.es/{path}"
+
+# all_follow maps input names at every depth to the top-level pin they follow
+# opt out per-input with exclude_follow, scope with flake: or tack:
+[all_follow]
+# transitive follows resolve against upstream locks, so follow nixpkgs at every depth
+nixpkgs = "nixpkgs"
+# nixpkgs = ["nixpkgs-stable", "nixpkgs-unstable"]
+
+# recursively omit selected upstream inputs from every top-level pin
+[omit_inputs]
+# names = ["flake-compat", "tack:cachix"]
+
+# signers name the public keys pins can require, as an ssh key line, an
+# armored pgp key, a file under .tack holding either, or an array of those.
+# `tack signer add <name> --github <user>` fills one in from GitHub
+[signers]
+# alice = "ssh-ed25519 AAAA..."
+
+# default fetch_mode for fetch pins ("eval" or "build")
+# [tack]
+# fetch_mode = "build"
+# type = "fetch"
+
+# inputs.<name> fields
+#   url             required, shorturl ok, ?rev=<sha> pins an exact commit
+#   type            flake (default), fetch, or fixed, overrides [tack] type
+#   flake           legacy false means type = "fetch"
+#   follows         { child = "pin" } immediate-input override map, or a
+#                   "pin/input" string in place of every other field to make
+#                   this pin that input
+#   exclude_follow  all_follow names to skip, flake:/tack: scoped or *
+#   omit_inputs     upstream input names to omit recursively for this pin
+#   keep_inputs     omitted input names to allow recursively for this pin
+#   dir             subdir holding flake.nix
+#   submodules      fetch git submodules
+#   unpack          fixed-only tarball or file
+#   fetch_mode      fetch-only "eval" (default) or "build" to defer fetching to build time
+#   signers         names from [signers], one of whom must have signed the locked commit
+#   patches         patch urls or files relative to this dir, applied in order
+#   tag             follow the newest tag like "v{version}", where {version} is numbers
+#                   joined by `.` `-` or `_`, so non-numeric tags like "v2.1-rc1" are
+#                   skipped, needs a github, gitlab or network git url with
+#                   no ref or rev, not file://, or for a fixed pin a release
+#                   download url naming the asset with {tag} or {version}. a trailing
+#                   * matches anything after, like a build hash in "b{version}-*". a
+#                   named placeholder like {commit} matches letters and digits and can
+#                   also be used in the url
+#   tags_from       fixed-only repo url or http(s) page to read tag's tags from, for an
+#                   asset that isn't a release download
+[inputs]
+
+[inputs.agenix]
+url = "gh:ryantm/agenix"
+
+[inputs.agenix.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.android-translation-layer]
+url = "cb:marcus/android-translation-layer/master"
+
+[inputs.android-translation-layer.follows]
+nixpkgs = "nixpkgs"
+springchick = "springchick"
+
+[inputs.apple-silicon-support]
+url = "gh:marcusramberg/nixos-apple-silicon"
+
+[inputs.apple-silicon-support.follows]
+flake-compat = "flake-compat"
+nixpkgs = "nixpkgs"
+
+[inputs.caddy-stack]
+url = "cb:bases/caddy-stack/main"
+# own nixpkgs: plugin vendor hash is tied to its caddy version
+exclude_follow = ["nixpkgs"]
+
+[inputs.caddy-stack.follows]
+flake-parts = "flake-parts"
+
+[inputs.clan-core]
+url = "https://git.clan.lol/clan/clan-core/archive/main.tar.gz"
+
+[inputs.clan-core.follows]
+disko = "disko"
+flake-parts = "flake-parts"
+nixpkgs = "nixpkgs"
+systems = "systems"
+
+[inputs.disko]
+url = "gh:nix-community/disko"
+
+[inputs.disko.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.dms-plugin-registry]
+url = "gh:AvengeMedia/dms-plugin-registry"
+
+[inputs.dms-plugin-registry.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.dux-shell]
+url = "gh:duxlabs-dev/dux-shell"
+
+[inputs.dux-shell.follows]
+flake-compat = "flake-compat"
+nixpkgs = "nixpkgs"
+
+[inputs.ewm]
+url = "git+https://codeberg.org/ezemtsov/ewm.git?ref=master"
+
+[inputs.ewm.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.fjordxy]
+url = "cb:bases/fjord/main"
+
+[inputs.fjordxy.follows]
+disko = "disko"
+home-manager = "home-manager"
+nixpkgs = "nixpkgs"
+
+[inputs.flake-compat]
+url = "gh:nix-community/flake-compat"
+
+[inputs.flake-parts]
+url = "gh:hercules-ci/flake-parts"
+
+[inputs.flake-parts.follows]
+nixpkgs-lib = "nixpkgs"
+
+[inputs.flake-utils]
+url = "gh:numtide/flake-utils"
+
+[inputs.flake-utils.follows]
+systems = "systems"
+
+[inputs.hei]
+url = "gh:marcusramberg/hei"
+
+[inputs.hei.follows]
+flake-utils = "flake-utils"
+nixpkgs = "nixpkgs"
+
+[inputs.home-manager]
+url = "gh:nix-community/home-manager"
+
+[inputs.home-manager.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.jovian]
+url = "gh:Jovian-Experiments/Jovian-NixOS"
+
+[inputs.jovian.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.nix-fast-build]
+url = "gh:Mic92/nix-fast-build"
+
+[inputs.nix-fast-build.follows]
+flake-parts = "flake-parts"
+nixpkgs = "nixpkgs"
+treefmt-nix = "clan-core/treefmt-nix"
+
+[inputs.nix-index-database]
+url = "gh:Mic92/nix-index-database"
+
+[inputs.nix-index-database.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.nixos-bpi-r4-pro]
+url = "cb:marcus/nixos-bpi-r4-pro/main"
+
+[inputs.nixos-bpi-r4-pro.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.nixos-pixel-9pro]
+url = "cb:marcus/nixos-pixel-9pro/main"
+
+[inputs.nixos-pixel-9pro.follows]
+flake-utils = "flake-utils"
+nixpkgs = "nixpkgs"
+
+[inputs.nixpkgs]
+url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
+
+[inputs.nixpkgs-small]
+url = "https://channels.nixos.org/nixos-unstable-small/nixexprs.tar.zst"
+
+[inputs.plymouth-ng]
+url = "cb:marcus/plymouth-ng/main"
+
+[inputs.plymouth-ng.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.pre-commit-hooks]
+url = "gh:cachix/git-hooks.nix"
+
+[inputs.pre-commit-hooks.follows]
+flake-compat = "flake-compat"
+nixpkgs = "nixpkgs"
+
+[inputs.springchick]
+url = "cb:marcus/springchick/main"
+
+[inputs.springchick.follows]
+flake-utils = "flake-utils"
+nixpkgs = "nixpkgs"
+
+[inputs.systems]
+url = "gh:nix-systems/default"
+
+[inputs.tee-fprintd]
+url = "cb:marcus/tee-fprintd/main"
+
+[inputs.tee-fprintd.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.tfenv]
+url = "gh:tfutils/tfenv"
+type = "fetch"
+
+[inputs.theheck]
+# git, not the archive tarball: its flake needs self.shortRev, which tack only locks for git pins
+url = "cb:marcus/theheck/main"
+
+[inputs.theheck.follows]
+flake-utils = "flake-utils"
+gomod2nix = "hei/gomod2nix"
+nixpkgs = "nixpkgs"
+
+[inputs.unattended-installer]
+url = "gh:chrillefkr/nixos-unattended-installer"
+
+[inputs.unattended-installer.follows]
+disko = "disko"
+nixpkgs = "nixpkgs"
+
+[inputs.vanilla-mobile-nixos]
+url = "gh:marcusramberg/vanilla-mobile-nixos/marcus/fajita"
+
+[inputs.vanilla-mobile-nixos.follows]
+flake-utils = "flake-utils"
+nixpkgs = "nixpkgs"
+
+[inputs.tack]
+url = "gh:manic-systems/tack"
+# own nixpkgs, so the build matches cache.manic.systems
+exclude_follow = ["nixpkgs"]

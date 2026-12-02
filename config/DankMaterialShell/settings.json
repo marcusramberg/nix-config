@@ -169,7 +169,8 @@
         },
         {
           "id": "battery",
-          "enabled": true
+          "enabled": true,
+          "batteryDirection": "vertical"
         },
         {
           "id": "controlCenterButton",
@@ -311,7 +312,7 @@
   "frameBarSize": 35,
   "frameShowOnOverview": true,
   "frameCloseGaps": false,
-  "configVersion": 49,
+  "configVersion": 50,
   "blurBorderEnabled": true,
   "dockConfigs": [
     {

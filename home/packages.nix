@@ -59,7 +59,7 @@ let
       gopls
       gotestfmt
       gradient-cli
-      hadolint
+      # hadolint
       just
       lua-language-server
       luarocks
