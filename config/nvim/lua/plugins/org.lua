@@ -3,9 +3,9 @@ return {
   main = "org",
   lazy = false, -- startup cost is small: heavy modules load on first use
   opts = {
-    org_directory = "~/org",
-    agenda_files = { "~/org/**/*.org" },
-    default_notes_file = "~/org/refile.org",
+    org_directory = "~/Notes",
+    agenda_files = { "~/Notes/**/*.org" },
+    default_notes_file = "~/Notes/inbox.org",
     extensions = {
       cli = { install_dir = "~/bin/" },
       present = { width = 90 },
