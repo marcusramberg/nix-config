@@ -2,6 +2,7 @@
   inputs,
   pkgs,
   lib,
+  options,
   ...
 }:
 {
@@ -26,6 +27,17 @@
   vanilla-mobile.device.fairphone5 = {
     enable = true;
     fingerprint.enable = true;
+    # Experiment: the stock Android HAL's floors instead of the module's 30/30.
+    fingerprint.settings =
+      lib.recursiveUpdate options.vanilla-mobile.device.fairphone5.fingerprint.settings.default
+        {
+          algorithm = {
+            min_enrolling_quality_threshold = 40;
+            min_enrolling_coverage_threshold = 70;
+            min_identify_quality_threshold = 40;
+            min_identify_coverage_threshold = 70;
+          };
+        };
   };
   # dux-shell inhibits sleep for MPRIS itself; this one polls playerctl every second.
   vanilla-mobile.powerManagement.sleepInhibitors.mpris.enable = false;

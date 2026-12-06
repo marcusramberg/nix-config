@@ -6,6 +6,10 @@ return {
     org_directory = "~/Notes",
     agenda_files = { "~/Notes/**/*.org" },
     default_notes_file = "~/Notes/inbox.org",
+    clock = { persist = true },
+    export = {
+      reveal = { root = "https://cdn.jsdelivr.net/npm/reveal.js", reveal_js_version = 4 },
+    },
     extensions = {
       cli = { install_dir = "~/bin/" },
       present = { width = 90 },

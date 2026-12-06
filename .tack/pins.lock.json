@@ -266,11 +266,10 @@
   "tee-fprintd": {
     "type": "git",
     "url": "https://code.bas.es/marcus/tee-fprintd",
-    "ref": "main",
-    "rev": "2fa24c1f85c6a7c8a64611a3e877d11f8d89146a",
-    "narHash": "sha256-idfhxyYYy0Ob83hqumsNf/EAy5W9IgP6hFKOtqr8XiI=",
-    "lastModified": 1792479741,
-    "revCount": 10
+    "ref": "refs/heads/main",
+    "rev": "882cf34f52fe4082b377af92e07b27f425dccad9",
+    "narHash": "sha256-DwjJBawGvJ3RzhK2ZZB1HXrIyAujuU8PlZXj4+u57hE=",
+    "lastModified": 1796471851
   },
   "tfenv": {
     "type": "github",
