@@ -59,7 +59,7 @@
             };
             mwork = mkDesktopHost "mwork" { };
             mdesk = mkDesktopHost "mdesk" { };
-            mtop = mkDesktopHost "mtop" { };
+            mtop = mkDesktopHost "mtop" { shell = "fjordxy"; };
             mbench = mkNixHost "mbench" {
             };
             mdeck = mkNixHost "mdeck" {

@@ -3,6 +3,9 @@
 {
   imports = [
     ../../modules/pipewire.nix
+    # Rex, and springchick as the session beside niri, as on black.
+    ./rex.nix
+    ./springchick.nix
   ];
   boot = {
     extraModprobeConfig = ''

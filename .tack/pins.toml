@@ -256,3 +256,9 @@ nixpkgs = "nixpkgs"
 url = "gh:manic-systems/tack"
 # own nixpkgs, so the build matches cache.manic.systems
 exclude_follow = ["nixpkgs"]
+
+[inputs.rex]
+url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz"
+
+[inputs.rex.follows]
+nixpkgs = "nixpkgs"

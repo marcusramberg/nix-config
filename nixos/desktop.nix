@@ -271,7 +271,12 @@ in
           };
           # fjordxy's HM module reads its options from osConfig, so it only
           # goes into home-manager on hosts that import the NixOS side.
-          home-manager.sharedModules = [ inputs.fjordxy.homeModules.default ];
+          home-manager.sharedModules = [
+            inputs.fjordxy.homeModules.default
+            # fjordxy's stylix still sets programs.wayprompt, which
+            # home-manager has removed. Drop once fjordxy bumps stylix.
+            { stylix.targets.wayprompt.enable = false; }
+          ];
           programs.fjordxy = {
             enable = true; # the shell
             desktop.enable = true; # compositor, greeter, portals, audio
