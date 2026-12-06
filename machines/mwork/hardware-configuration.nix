@@ -34,6 +34,9 @@
     "/" = {
       device = "/dev/disk/by-uuid/ebcf127e-b265-4c40-a716-92ae49db4b98";
       fsType = "ext4";
+      # Wait indefinitely for the LUKS passphrase instead of dropping to
+      # emergency mode after the default 90s device timeout.
+      options = [ "x-systemd.device-timeout=0" ];
     };
     "/boot" = {
       device = "/dev/disk/by-uuid/474D-8366";

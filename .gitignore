@@ -16,3 +16,6 @@ config/DankMaterialShell/zen.css
 config/ghostty/themes
 config/mango/dms/
 config/niri/dms/
+config/DankMaterialShell/settings.json
+config/DankMaterialShell/settings.v*.json
+config/DankMaterialShell/monitors.json
