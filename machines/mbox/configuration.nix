@@ -271,27 +271,29 @@
         models =
           let
             modelsDir = "/var/lib/llama-models";
-            llamaCpp = pkgs.llama-cpp.override { vulkanSupport = true; };
-            llamaServer = lib.getExe' llamaCpp "llama-server";
-            # Inkling 2's looped-layer arch (inkling2_loop) needs llama.cpp master
-            # (merged upstream 2026-11-20, not in the 0.9.0 release).
-            # NB: use ggml-org's GGUFs; unsloth's claim block_count=48 with only
-            # 24 blocks of tensors and don't load in upstream builds.
-            llamaServerInkling = lib.getExe' (llamaCpp.overrideAttrs (old: {
-              version = "0.9.0-master-inkling2";
+            # nixpkgs still packages 0.9.0; v1.1.1 adds Qwen4 (engram +
+            # embedded MTP, PR #33626) and includes Inkling 2's looped-layer
+            # arch (inkling2_loop, merged 2026-11-20), so one build now
+            # serves every model below.
+            # NB: for Inkling use ggml-org's GGUFs; unsloth's claim
+            # block_count=48 with only 24 blocks of tensors and don't load.
+            llamaCpp = (pkgs.llama-cpp.override { vulkanSupport = true; }).overrideAttrs (old: {
+              version = "1.1.1";
               src = pkgs.fetchFromGitHub {
                 owner = "ggml-org";
                 repo = "llama.cpp";
-                rev = "29b52d398b294509746ec0a3f28948a3107c0213"; # master 2026-11-20
-                hash = "sha256-6CcMhIEw2JzuQgAZqk0RnGuIXZ7/g4ofjLbQu9LRQAE=";
+                rev = "v1.1.1";
+                hash = "sha256-TbaztJwADE4M3BsdAQ/tz44UuzHWDRU6uWZWInzjgLw=";
               };
-              # master has no tools/ui webui, which nixpkgs 0.9.0 builds with npm
+              # post-0.9.0 trees have no tools/ui webui, which nixpkgs 0.9.0
+              # builds with npm
               npmDeps = null;
               npmRoot = null;
               preConfigure = "";
               nativeBuildInputs = lib.filter (h: (h.name or "") != "npm-config-hook") old.nativeBuildInputs;
               doCheck = false; # test-kv-cache-scales needs pytorch
-            })) "llama-server";
+            });
+            llamaServer = lib.getExe' llamaCpp "llama-server";
             mkCmd = args: lib.concatStringsSep " " (lib.filter (a: a != "") args);
           in
           {
@@ -371,7 +373,7 @@
             };
             "inkling-2-mini" = {
               cmd = mkCmd [
-                "${llamaServerInkling}"
+                "${llamaServer}"
                 "--port \${PORT}"
                 "-m ${modelsDir}/Inkling-2-Mini-IQ4_NL.gguf"
                 "--mmproj ${modelsDir}/mmproj-Inkling-2-Mini-BF16.gguf"
@@ -387,6 +389,39 @@
                 # eating the client's max_tokens budget before the answer
                 "--reasoning-effort low"
                 "--reasoning-budget 2048"
+              ];
+            };
+            "qwen4-35b-a3b" = {
+              cmd = mkCmd [
+                "${llamaServer}"
+                "--port \${PORT}"
+                "-m ${modelsDir}/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf"
+                "--mmproj ${modelsDir}/mmproj-Qwen4-35B-A3B-BF16.gguf"
+                # shard 2 is the ~20B engram (n-gram embedding) table; keep
+                # it mmap'd on CPU so the ~20.5GB of transformer weights in
+                # shard 1 fit the 24GB card
+                "--load-mode mmap"
+                "--lazy-mode on"
+                "-ot per_layer_token_embd=CPU"
+                "-ngl 99"
+                "-fa on"
+                "-np 1"
+                # MTP head is embedded in the GGUF; n-max 2 is the sweet
+                # spot per unsloth (~1.3x decode)
+                "--spec-type draft-mtp"
+                "--spec-draft-n-max 2"
+                "-c 70000"
+                "--cache-ram 10000"
+                "-ctxcp 2"
+                "--jinja"
+                "--temp 1.0"
+                "--top-p 0.95"
+                "--top-k 20"
+                "--min-p 0.0"
+                "--presence-penalty 0.0"
+                "--repeat-penalty 1.0"
+                "--reasoning on"
+                "--reasoning-effort high"
               ];
             };
           };
