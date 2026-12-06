@@ -49,19 +49,13 @@ in
         inherit (config.services.xserver.xkb) layout variant options;
       };
 
-      # A binding list REPLACES springchick's defaults, so this restates the
-      # ones worth keeping and adds fjordxy's fingers for the new actions.
-      # Names checked against config.example.toml on the branch.
+      # These layer over springchick's built-in bindings (the omnibar, hjkl,
+      # workspaces, column widths, media keys), so only mtop's own are here.
       keybinds.binding = [
         {
           key = "Return";
           mods = [ "Super" ];
           command = "ghostty";
-        }
-        {
-          key = "space";
-          mods = [ "Super" ];
-          action = "search";
         }
         {
           key = "q";
@@ -72,108 +66,6 @@ in
           key = "Escape";
           mods = [ "Super" ];
           action = "home";
-        }
-        {
-          key = "f";
-          mods = [ "Super" ];
-          action = "toggle-fullscreen";
-        }
-        {
-          key = "o";
-          mods = [ "Super" ];
-          action = "overview";
-        }
-        {
-          key = "r";
-          mods = [ "Super" ];
-          action = "cycle-column-width";
-        }
-
-        {
-          key = "h";
-          mods = [ "Super" ];
-          action = "window-left";
-        }
-        {
-          key = "l";
-          mods = [ "Super" ];
-          action = "window-right";
-        }
-        {
-          key = "j";
-          mods = [ "Super" ];
-          action = "workspace-down";
-        }
-        {
-          key = "k";
-          mods = [ "Super" ];
-          action = "workspace-up";
-        }
-        {
-          key = "j";
-          mods = [
-            "Super"
-            "Shift"
-          ];
-          action = "move-window-down";
-        }
-        {
-          key = "k";
-          mods = [
-            "Super"
-            "Shift"
-          ];
-          action = "move-window-up";
-        }
-        {
-          key = "1";
-          mods = [ "Super" ];
-          action = "workspace-1";
-        }
-        {
-          key = "2";
-          mods = [ "Super" ];
-          action = "workspace-2";
-        }
-        {
-          key = "3";
-          mods = [ "Super" ];
-          action = "workspace-3";
-        }
-        {
-          key = "4";
-          mods = [ "Super" ];
-          action = "workspace-4";
-        }
-
-        {
-          key = "Tab";
-          mods = [ "Super" ];
-          action = "switcher-next";
-        }
-        {
-          key = "ISO_Left_Tab";
-          mods = [
-            "Super"
-            "Shift"
-          ];
-          action = "switcher-prev";
-        }
-        {
-          key = "Print";
-          action = "screenshot";
-        }
-        {
-          key = "XF86AudioRaiseVolume";
-          action = "volume-up";
-        }
-        {
-          key = "XF86AudioLowerVolume";
-          action = "volume-down";
-        }
-        {
-          key = "XF86AudioMute";
-          action = "volume-mute";
         }
       ];
     };
