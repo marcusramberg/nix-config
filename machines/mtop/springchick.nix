@@ -55,7 +55,7 @@ in
         {
           key = "Return";
           mods = [ "Super" ];
-          command = "ghostty";
+          command = "foot";
         }
         {
           key = "q";

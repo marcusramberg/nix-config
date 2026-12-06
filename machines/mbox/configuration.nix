@@ -9,6 +9,7 @@
     # Include the results of the hardware scan.
     ../../modules/pipewire.nix
     ../../nixos/calibre-web.nix
+    ../../nixos/rex.nix
   ];
 
   # Bootloader.
