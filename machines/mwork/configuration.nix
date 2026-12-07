@@ -24,6 +24,7 @@
     plexamp
     spotify
     ssh-tpm-agent
+    swaylock
   ];
 
   hardware = {
@@ -53,7 +54,24 @@
       ];
     };
   };
-  programs.springchick.settings.main.dpi = 1.1;
+  programs.springchick.settings = {
+    main = {
+      dpi = 1.1;
+      # swaylock answers every lock (logind, the key below), not sc-bar's
+      # PIN-only lock screen.
+      locker = "swaylock -f";
+    };
+    keybinds.binding = [
+      {
+        key = "l";
+        mods = [
+          "Ctrl"
+          "Super"
+        ];
+        action = "lock";
+      }
+    ];
+  };
 
   # Friendlier audio device names (dock + RØDE are specific to this laptop).
 
@@ -74,6 +92,8 @@
     login.unixAuth = true;
     login.fprintAuth = false;
     kwallet.fprintAuth = true;
+    # Password, not a fingerprint wait, when unlocking.
+    swaylock.fprintAuth = false;
   };
 
   # Enable networking
