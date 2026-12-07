@@ -5,7 +5,7 @@
     ../../modules/pipewire.nix
     # Rex, and springchick as the session beside niri, as on black.
     ./rex.nix
-    ./springchick.nix
+    ../../nixos/springchick.nix
   ];
   boot = {
     extraModprobeConfig = ''
@@ -51,6 +51,9 @@
     hostName = "mtop";
     networkmanager.enable = true;
   };
+
+  # 1440×900 logical is 0.63, under springchick's 0.7 threshold: columns.
+  programs.springchick.settings.main.layout = "auto";
 
   powerManagement.enable = true;
 

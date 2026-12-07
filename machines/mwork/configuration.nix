@@ -10,6 +10,7 @@
     ./hardware-configuration.nix
     ./sound.nix
     ../../modules/pipewire.nix
+    ../../nixos/springchick.nix
   ];
 
   boot = {
@@ -52,6 +53,7 @@
       ];
     };
   };
+  programs.springchick.settings.main.dpi = 1.1;
 
   # Friendlier audio device names (dock + RØDE are specific to this laptop).
 

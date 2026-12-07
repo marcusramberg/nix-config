@@ -57,7 +57,7 @@
             mbox = mkNixHost "mbox" {
               extraModules = [ inputs.jovian.nixosModules.default ];
             };
-            mwork = mkDesktopHost "mwork" { };
+            mwork = mkDesktopHost "mwork" { shell = "fjordxy"; };
             mdesk = mkDesktopHost "mdesk" { };
             mtop = mkDesktopHost "mtop" { shell = "fjordxy"; };
             mbench = mkNixHost "mbench" {

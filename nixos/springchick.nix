@@ -1,9 +1,9 @@
-# springchick as mtop's desktop, as on black (bases/black-fjordxy's
-# springchick.nix).
+# springchick as the desktop on fjordxy hosts, as on black (bases/black-fjordxy's
+# springchick.nix). Imported by mtop and mwork.
 #
 # tuigreet starts springchick by default; niri (fjordxy) is still installed and
 # can be picked with F3 in the greeter as the fallback. Roll back by removing
-# this file from configuration.nix's imports.
+# this file from a host's configuration.nix imports.
 #
 # The module reaches past its own session in places (a polkit agent, keyring
 # PAM on greetd). Each of those is pinned below so the niri session is unchanged.
@@ -33,9 +33,8 @@ in
 
     settings = {
       main = {
-        dpi = 2; # the default, 3, is a phone
-        # 1440×900 logical is 0.63, under the 0.7 threshold: columns.
-        layout = "auto";
+        dpi = lib.mkDefault 2; # the default, 3, is a phone
+        layout = lib.mkDefault "auto";
         natural_scroll = true;
         # fjordxy-wallpaper (swaybg) is kept out of this session below, so
         # springchick draws fjordxy's default wallpaper itself.
@@ -50,7 +49,7 @@ in
       };
 
       # These layer over springchick's built-in bindings (the omnibar, hjkl,
-      # workspaces, column widths, media keys), so only mtop's own are here.
+      # workspaces, column widths, media keys), so only our own are here.
       keybinds.binding = [
         {
           key = "Return";
@@ -91,10 +90,10 @@ in
   };
 
   # The module would unlock gnome-keyring from the greeter, which changes
-  # niri's login too. It stays as mtop has it.
+  # niri's login too. It stays as the host has it.
   security.pam.services.greetd.enableGnomeKeyring = lib.mkForce false;
 
-  # springchick is the session mtop logs into. fjordxy's own greeter can only
+  # springchick is the session the host logs into. fjordxy's own greeter can only
   # start niri (FJORDXY_GREETER_SESSION is hardcoded), so greetd runs tuigreet
   # instead: springchick by default, and F3 lists every installed session, so
   # niri stays one key away as the fallback. --remember-session keeps
