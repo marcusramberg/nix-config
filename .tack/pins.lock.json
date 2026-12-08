@@ -234,17 +234,17 @@
   },
   "rex": {
     "type": "tarball",
-    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3060.tar.gz",
-    "narHash": "sha256-zoZyB3uMlJXm6RV6EGYj60GoejV06vKBUTzlGKeT5Ao=",
-    "lastModified": 1796683020
+    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3079.tar.gz",
+    "narHash": "sha256-jfQ4Say7KK2SkbCyQ/VDGrou279iLDjq3ltY8F0my1E=",
+    "lastModified": 1796685883
   },
   "springchick": {
     "type": "git",
     "url": "https://code.bas.es/marcus/springchick",
     "ref": "refs/heads/main",
-    "rev": "46d1ab31d94a40c3ae149ac47910c2aa01cd72e6",
-    "narHash": "sha256-mo9LSZKxFQhzXQpgV8wW2trnz8/uMAXTMrqS9TuwwEo=",
-    "lastModified": 1796685194
+    "rev": "abafec94b13b7da2527b77e84bc03a6f37a2a8d0",
+    "narHash": "sha256-clKy/kuBc2Vrno0LNklERBJ4jryQAg2MTtDfSsUa1BA=",
+    "lastModified": 1796719865
   },
   "systems": {
     "type": "github",
