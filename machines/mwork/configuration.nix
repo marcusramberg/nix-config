@@ -61,6 +61,9 @@
       # PIN-only lock screen.
       locker = "swaylock -f";
     };
+    # Builds run in terminals that are out of view; the background tier's
+    # 30% of a core is a phone's battery saving.
+    resources.apps.foot = "ignore";
     keybinds.binding = [
       {
         key = "l";
