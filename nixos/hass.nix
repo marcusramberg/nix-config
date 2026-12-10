@@ -37,7 +37,7 @@ in
     virtualisation.oci-containers.containers = {
       hass = {
         # renovate: datasource=docker depName=homeassistant/home-assistant
-        image = "ghcr.io/home-assistant/home-assistant:2026.12.0";
+        image = "ghcr.io/home-assistant/home-assistant:2026.12.2";
         environment = {
           TZ = "Europe/Oslo";
         };
