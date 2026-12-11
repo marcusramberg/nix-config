@@ -176,6 +176,11 @@ in
         };
 
         programs = {
+          dux-files = {
+            enable = true;
+            portal.enable = true;
+            systemd.enable = true;
+          };
           dux-shell = {
             enable = true;
             package = dms;
