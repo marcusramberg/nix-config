@@ -20,53 +20,66 @@ let
   inSpringchick = "XDG_CURRENT_DESKTOP=springchick";
 in
 {
-  imports = [ inputs.springchick.nixosModules.springchick ];
+  imports = [
+    inputs.springchick.nixosModules.springchick
+    inputs.fjordxy-controls.nixosModules.default
+  ];
 
-  programs.springchick = {
-    enable = true;
+  # The tools behind the rail's drawers (fjordxy/controls): each is a user
+  # service, started the first time something connects to its socket, and
+  # found by its manifest under share/fjordxy/controls. springchick only
+  # draws them, so without this its Wi-Fi drawer says the tool isn't
+  # installed. Also puts `controls` on the path: `controls wifi` is the same
+  # drawer in a terminal.
+  programs = {
+    fjordxy-controls.enable = true;
 
-    # Phone parts off on a laptop.
-    osk.enable = false;
-    # fjordxy themes GTK/Qt through stylix. WhiteSur writes
-    # /etc/xdg/kdeglobals and Kvantum's config, which collide with that.
-    whitesur.enable = false;
+    springchick = {
+      enable = true;
 
-    settings = {
-      main = {
-        dpi = lib.mkDefault 2; # the default, 3, is a phone
-        layout = lib.mkDefault "auto";
-        natural_scroll = true;
-        # fjordxy-wallpaper (swaybg) is kept out of this session below, so
-        # springchick draws fjordxy's default wallpaper itself.
-        wallpaper = "${inputs.fjordxy}/nix/wallpaper.png";
-        # The wallpaper in the gaps between columns too, not only behind Home.
-        wallpaper_behind_windows = true;
+      # Phone parts off on a laptop.
+      osk.enable = false;
+      # fjordxy themes GTK/Qt through stylix. WhiteSur writes
+      # /etc/xdg/kdeglobals and Kvantum's config, which collide with that.
+      whitesur.enable = false;
+
+      settings = {
+        main = {
+          dpi = lib.mkDefault 2; # the default, 3, is a phone
+          layout = lib.mkDefault "auto";
+          natural_scroll = true;
+          # fjordxy-wallpaper (swaybg) is kept out of this session below, so
+          # springchick draws fjordxy's default wallpaper itself.
+          wallpaper = "${inputs.fjordxy}/nix/wallpaper.png";
+          # The wallpaper in the gaps between columns too, not only behind Home.
+          wallpaper_behind_windows = true;
+        };
+
+        # The same keyboard as the rest of the desktop hosts (nixos/desktop.nix).
+        xkb = {
+          inherit (config.services.xserver.xkb) layout variant options;
+        };
+
+        # These layer over springchick's built-in bindings (the omnibar, hjkl,
+        # workspaces, column widths, media keys), so only our own are here.
+        keybinds.binding = [
+          {
+            key = "Return";
+            mods = [ "Super" ];
+            command = "foot";
+          }
+          {
+            key = "q";
+            mods = [ "Super" ];
+            action = "close-app";
+          }
+          {
+            key = "Escape";
+            mods = [ "Super" ];
+            action = "home";
+          }
+        ];
       };
-
-      # The same keyboard as the rest of the desktop hosts (nixos/desktop.nix).
-      xkb = {
-        inherit (config.services.xserver.xkb) layout variant options;
-      };
-
-      # These layer over springchick's built-in bindings (the omnibar, hjkl,
-      # workspaces, column widths, media keys), so only our own are here.
-      keybinds.binding = [
-        {
-          key = "Return";
-          mods = [ "Super" ];
-          command = "foot";
-        }
-        {
-          key = "q";
-          mods = [ "Super" ];
-          action = "close-app";
-        }
-        {
-          key = "Escape";
-          mods = [ "Super" ];
-          action = "home";
-        }
-      ];
     };
   };
 
