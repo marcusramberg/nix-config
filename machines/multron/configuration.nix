@@ -48,6 +48,7 @@
     orca-slicer
 
     # crafts
+    diacraft
     filmcraft
     lightcraft
     photocraft
