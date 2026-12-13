@@ -22,18 +22,14 @@ in
 {
   imports = [
     inputs.springchick.nixosModules.springchick
-    inputs.fjordxy-controls.nixosModules.default
   ];
 
-  # The tools behind the rail's drawers (fjordxy/controls): each is a user
-  # service, started the first time something connects to its socket, and
-  # found by its manifest under share/fjordxy/controls. springchick only
-  # draws them, so without this its Wi-Fi drawer says the tool isn't
-  # installed. Also puts `controls` on the path: `controls wifi` is the same
-  # drawer in a terminal.
+  # The tools behind the rail's drawers (Wi-Fi, Tailscale, Battery, Agents)
+  # ship with springchick itself now: programs.springchick.controls (on by
+  # default) runs each as a socket-activated user service and installs its
+  # manifest under share/springchick/controls. `sc-controls wifi` is the
+  # same drawer in a terminal. The old fjordxy/controls input is gone.
   programs = {
-    fjordxy-controls.enable = true;
-
     springchick = {
       enable = true;
 

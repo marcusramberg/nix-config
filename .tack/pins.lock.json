@@ -10,7 +10,6 @@
     "dux-shell": "github:duxlabs-dev/dux-shell",
     "ewm": "git+https://codeberg.org/ezemtsov/ewm.git?ref=master",
     "fjordxy": "git+https://code.bas.es/bases/fjord?ref=main",
-    "fjordxy-controls": "git+https://code.bas.es/fjordxy/controls?ref=main",
     "flake-compat": "github:nix-community/flake-compat",
     "flake-parts": "github:hercules-ci/flake-parts",
     "flake-utils": "github:numtide/flake-utils",
@@ -116,14 +115,6 @@
     "rev": "5eb95ff51a3567dc768c7cd23d4014110a123483",
     "narHash": "sha256-/K9TkddpCSVWga8JmLHd+P5bZwjZn3e2waCfy9N6jcI=",
     "lastModified": 1794223970
-  },
-  "fjordxy-controls": {
-    "type": "git",
-    "url": "https://code.bas.es/fjordxy/controls",
-    "ref": "refs/heads/main",
-    "rev": "05c32b6a091ab4ac8ed0605e83974fd468fee620",
-    "narHash": "sha256-9/ftCa+dWwuv8DRSl6s9lgnK20x2sipSETP4bIMPaZ8=",
-    "lastModified": 1797113453
   },
   "flake-compat": {
     "type": "github",
@@ -251,9 +242,9 @@
     "type": "git",
     "url": "https://code.bas.es/marcus/springchick",
     "ref": "refs/heads/main",
-    "rev": "ff637dc6cd4e9808440d9715788632f33700a4ee",
-    "narHash": "sha256-OAMThQnDb2VIfENlYCZrWkx6/YykhGnjrMFnspqsb1k=",
-    "lastModified": 1797114863
+    "rev": "3dff18eaf630958dc31b84799a01ed05d5a388c7",
+    "narHash": "sha256-txtpWi/fXY3+RLt6857JRQ7zTwrFqBYn9YFGPB6kRu0=",
+    "lastModified": 1797177964
   },
   "systems": {
     "type": "github",

@@ -262,10 +262,3 @@ url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz"
 
 [inputs.rex.follows]
 nixpkgs = "nixpkgs"
-
-[inputs.fjordxy-controls]
-url = "cb:fjordxy/controls/main"
-
-[inputs.fjordxy-controls.follows]
-nixpkgs = "nixpkgs"
-flake-utils = "flake-utils"
