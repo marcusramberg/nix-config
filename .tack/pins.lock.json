@@ -242,9 +242,9 @@
     "type": "git",
     "url": "https://code.bas.es/marcus/springchick",
     "ref": "refs/heads/main",
-    "rev": "9ddcd5dfeb62e275b8d5e4bacde86344fda8db5e",
-    "narHash": "sha256-8aMNW7gt65HAAhsP2RRVo5K00DOOW/7wX8W4meMWs2A=",
-    "lastModified": 1797194925
+    "rev": "f834177fd98bbdd8cfb0281c32167d03ec0d5c67",
+    "narHash": "sha256-e0GTsa1GoSfkSp4eAyQgrFXF1XUx8NVXnVcmcr9z2V0=",
+    "lastModified": 1797244333
   },
   "systems": {
     "type": "github",

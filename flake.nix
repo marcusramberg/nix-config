@@ -77,6 +77,10 @@
             mlab = mkDesktopHost "mlab" { };
             mrack01 = mkNixHost "mrack01" { };
             mvirt = mkNixHost "mvirt" { };
+            mchrome = mkNixHost "mchrome" {
+              system = "aarch64-linux";
+              extraModules = [ inputs.springchick.nixosModules.springchick ];
+            };
             mpixel = mkNixHost "mpixel" {
               system = "aarch64-linux";
               extraModules = [

@@ -22,6 +22,7 @@
     ./boot.nix
     ./ccache.nix
     ./ddcutil.nix
+    ./depthcharge.nix
     ./desktop.nix
     ./docker.nix
     ./emacs.nix
