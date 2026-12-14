@@ -38,5 +38,6 @@ in
   "wp-agent-mbox.age".publicKeys = [ marcus ] ++ machines;
   "gradient-mdesk.age".publicKeys = [ marcus ] ++ machines;
   "gradient-mstudio.age".publicKeys = [ marcus ] ++ machines;
+  "gradient-multron.age".publicKeys = [ marcus ] ++ machines;
   "gradient-mbox.age".publicKeys = [ marcus ] ++ machines;
 }
