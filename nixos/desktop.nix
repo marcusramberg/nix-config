@@ -280,6 +280,13 @@ in
           };
           fjordxy.login.enable = cfg.displayManager;
 
+          # As niri's `input`: a left-handed mouse whose wheel scrolls
+          # naturally. Touchpads scroll naturally by default and stay
+          # right-handed.
+          programs.springchick.settings.main = {
+            mouse_left_handed = true;
+            mouse_natural_scroll = true;
+          };
         }
       ))
     ]
