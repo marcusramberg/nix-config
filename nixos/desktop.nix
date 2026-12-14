@@ -172,7 +172,7 @@ in
 
       (lib.mkIf (cfg.shell == "dux") {
         boot.plymouth = {
-          theme = lib.mkForce "nixos";
+          theme = lib.mkForce "fjordxy";
           themePackages = [ pkgs.plymouth-fjordxy ];
         };
 
