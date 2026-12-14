@@ -122,12 +122,13 @@ url = "git+https://codeberg.org/ezemtsov/ewm.git?ref=master"
 nixpkgs = "nixpkgs"
 
 [inputs.fjordxy]
-url = "cb:bases/fjord/main"
+url = "cb:fjordxy/fjord/main"
 
 [inputs.fjordxy.follows]
 disko = "disko"
 home-manager = "home-manager"
 nixpkgs = "nixpkgs"
+springchick = "springchick"
 
 [inputs.flake-compat]
 url = "gh:nix-community/flake-compat"

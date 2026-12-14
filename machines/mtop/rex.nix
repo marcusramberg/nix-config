@@ -38,8 +38,4 @@
   home-manager.sharedModules = [ inputs.rex.homeManagerModules.default ];
   home-manager.users.marcus.services.rex.enable = true;
   users.users.marcus.linger = true;
-
-  # Program status from Rex (OSC 7501) in fjordxy: the activity page, the
-  # blocked alert and the rail's pulse.
-  programs.fjordxy.status.rex.enable = true;
 }

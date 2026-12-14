@@ -24,11 +24,12 @@ in
       ];
       default = "dux";
       description = ''
-        Which shell to run on top of niri. `fjordxy` needs the fjordxy NixOS
-        module imported, which `mkDesktopHost` does when given `shell = "fjordxy"`.
+        Which desktop to run: `dux` on niri and mango, or `fjordxy` on
+        springchick. `fjordxy` needs the fjordxy NixOS module imported, which
+        `mkDesktopHost` does when given `shell = "fjordxy"`.
       '';
     };
-    displayManager = lib.mkEnableOption "display manager (dux-greeter, or fjordxy's greeter)" // {
+    displayManager = lib.mkEnableOption "display manager (dux-greeter, or fjordxy's login)" // {
       default = true;
     };
   };
@@ -172,7 +173,7 @@ in
       (lib.mkIf (cfg.shell == "dux") {
         boot.plymouth = {
           theme = lib.mkForce "nixos";
-          themePackages = [ pkgs.plymouth-nixos ];
+          themePackages = [ pkgs.plymouth-fjordxy ];
         };
 
         programs = {
@@ -270,24 +271,15 @@ in
 
       (lib.mkIf (cfg.shell == "fjordxy") (
         lib.optionalAttrs (options.programs ? fjordxy) {
-          boot.plymouth = {
-            theme = "fjordxy";
-            themePackages = [ pkgs.plymouth-fjordxy ];
-          };
-          # fjordxy's HM module reads its options from osConfig, so it only
-          # goes into home-manager on hosts that import the NixOS side.
-          home-manager.sharedModules = [
-            inputs.fjordxy.homeModules.default
-            # fjordxy's stylix still sets programs.wayprompt, which
-            # home-manager has removed. Drop once fjordxy bumps stylix.
-            { stylix.targets.wayprompt.enable = false; }
-          ];
+          # springchick, the boot and sign-in screen, theming and home-manager
+          # wiring all come from fjordxy's module.
           programs.fjordxy = {
-            enable = true; # the shell
-            desktop.enable = true; # compositor, greeter, portals, audio
-            desktop.greeter = lib.mkIf (!cfg.displayManager) "none";
+            enable = true;
             identity.username = "marcus";
+            experience.editor = "neovim";
           };
+          fjordxy.login.enable = cfg.displayManager;
+
         }
       ))
     ]

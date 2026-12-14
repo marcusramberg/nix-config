@@ -10,7 +10,6 @@
     ./hardware-configuration.nix
     ./sound.nix
     ../../modules/pipewire.nix
-    ../../nixos/springchick.nix
   ];
 
   boot = {
@@ -54,6 +53,8 @@
       ];
     };
   };
+  # swaylock stays the locker, so fjordxy's own lock screen stands down.
+  fjordxy.login.lock.enable = false;
   programs.springchick.settings = {
     main = {
       dpi = 1.1;

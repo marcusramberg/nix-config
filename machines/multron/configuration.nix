@@ -152,7 +152,8 @@
       enableVirtualCamera = true;
 
     };
-    # streamcontroller.enable = true;
+    springchick.settings.main.dpi = 1.7;
+    streamcontroller.enable = true;
     virt-manager.enable = true;
     wayvnc.enable = true;
   };

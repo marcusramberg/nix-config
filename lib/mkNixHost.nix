@@ -5,8 +5,8 @@ name:
   extraModules ? [ ],
   desktop ? false,
   # Desktop shell: "dux" or "fjordxy". Lives here rather than only as an
-  # option because fjordxy's module (and niri-flake's, which replaces the
-  # nixpkgs niri module) has to be imported, and imports can't depend on config.
+  # option because fjordxy's module (and springchick's, which it imports) has
+  # to be imported, and imports can't depend on config.
   shell ? "dux",
 }:
 let

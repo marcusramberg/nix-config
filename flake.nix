@@ -52,6 +52,7 @@
                 inputs.apple-silicon-support.nixosModules.apple-silicon-support
               ];
               system = "aarch64-linux";
+              shell = "fjordxy";
             };
             mhub = mkNixHost "mhub" { };
             mbox = mkNixHost "mbox" {
