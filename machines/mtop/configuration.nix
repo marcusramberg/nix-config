@@ -3,7 +3,6 @@
 {
   imports = [
     ../../modules/pipewire.nix
-    ../../nixos/rex.nix
   ];
   boot = {
     extraModprobeConfig = ''

@@ -7,9 +7,9 @@
     enable = true;
     accounts.marcus.principals = [
       "peer:1000"
-      "tailscale:marcus.ramberg@gmail"
+      "tailscale:marcus.ramberg@gmail.com"
     ];
-    defaults."tailscale:marcus.ramberg@gmail" = "marcus";
+    defaults."tailscale:marcus.ramberg@gmail.com" = "marcus";
     tailscaleServe.enable = true;
   };
 }

@@ -277,6 +277,7 @@ in
             enable = true;
             identity.username = "marcus";
             experience.editor = "neovim";
+            remote.rex.tailscaleLogin = "marcus.ramberg@gmail.com";
           };
           fjordxy.login.enable = cfg.displayManager;
 
