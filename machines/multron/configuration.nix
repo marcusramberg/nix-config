@@ -129,7 +129,7 @@
   # Enable the X11 windowing system.
   profiles = {
     gradientWorker = {
-      enable = false;
+      enable = true;
       id = "01a276a7-66f0-71fc-bfc3-86bc8409e0e6";
 
     };

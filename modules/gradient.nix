@@ -34,5 +34,11 @@ in
         GRADIENT_WORKER_SYSTEM_ARCHITECTURES = "x86_64-linux,i686-linux";
       };
     };
+    systemd.services.gradient-worker.serviceConfig.RestrictAddressFamilies = [
+      "AF_INET"
+      "AF_INET6"
+      "AF_UNIX"
+      "AF_NETLINK"
+    ];
   };
 }
