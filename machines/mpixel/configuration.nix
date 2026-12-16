@@ -89,4 +89,5 @@
     };
     tee-fprintd.enable = true;
   };
+  profiles.agenix.secrets = [ "nixAccessTokens" ];
 }
