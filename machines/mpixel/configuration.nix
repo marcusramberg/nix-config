@@ -1,8 +1,14 @@
-{ pkgs, lib, ... }:
+{
+  pkgs,
+  lib,
+  inputs,
+  ...
+}:
 {
   imports = [
 
     ../../nixos/dmsmobile.nix
+    inputs.tee-fprintd.nixosModules.default
   ];
 
   boot.kernelParams = [ "exynos_gsa.gsc_version=1" ];
@@ -25,6 +31,7 @@
       audio.enable = true;
       bluetooth.enable = true;
       display.enable = true;
+      fingerprint.enable = true;
       haptics.enable = true;
       modem = {
         enable = true;
@@ -80,5 +87,6 @@
     desktopManager = {
       gnome.enable = true;
     };
+    tee-fprintd.enable = true;
   };
 }
