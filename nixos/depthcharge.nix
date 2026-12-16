@@ -110,18 +110,41 @@ let
         fi
       done
 
-      # Write to the slot we are least likely to be running from: the one with
-      # the lowest priority. With one slot that is simply the only slot.
-      target=0
-      if [ "''${#slots[@]}" -gt 1 ]; then
-        lowest=""
-        for i in "''${!slots[@]}"; do
-          prio=$(cgpt show -i "''${indices[$i]}" -P "''${disks[$i]}")
-          if [ -z "$lowest" ] || [ "$prio" -lt "$lowest" ]; then
-            lowest="$prio"
-            target="$i"
+      # Never write the slot we booted from; depthcharge fills in kern_guid=%U
+      # with the partition it loaded. Lowest priority alone is not enough,
+      # because after an activation the written slot is priority 2 and the other
+      # priority 1, so a second activation before a reboot would pick the
+      # running one. Besides replacing the kernel under a live system, that
+      # leaves depthcharge-bless blessing a kernel that never booted, which
+      # removes the fallback entirely.
+      booted_guid=""
+      if [ -r /proc/cmdline ]; then
+        read -r cmdline < /proc/cmdline
+        if [[ $cmdline =~ (^|[[:space:]])kern_guid=([^[:space:]]+) ]]; then
+          booted_guid=$(echo "''${BASH_REMATCH[2]}" | tr '[:upper:]' '[:lower:]')
+        fi
+      fi
+
+      target=""
+      lowest=""
+      for i in "''${!slots[@]}"; do
+        if [ "''${#slots[@]}" -gt 1 ] && [ -n "$booted_guid" ]; then
+          uuid=$(cgpt show -i "''${indices[$i]}" -u "''${disks[$i]}" | tr '[:upper:]' '[:lower:]')
+          if [ "$uuid" = "$booted_guid" ]; then
+            continue
           fi
-        done
+        fi
+        prio=$(cgpt show -i "''${indices[$i]}" -P "''${disks[$i]}")
+        if [ -z "$lowest" ] || [ "$prio" -lt "$lowest" ]; then
+          lowest="$prio"
+          target="$i"
+        fi
+      done
+
+      # Only reachable with a single slot, which the loop does not skip:
+      # writing the running slot is the documented single-slot tradeoff.
+      if [ -z "$target" ]; then
+        target=0
       fi
 
       echo "depthcharge: writing ''${slots[$target]}"
@@ -253,6 +276,12 @@ in
       description = "Mark the booted depthcharge kernel slot as good";
       wantedBy = [ "multi-user.target" ];
       after = [ "multi-user.target" ];
+      # Bless once per boot. The unit's text changes whenever its inputs do, a
+      # nixpkgs bump being enough, and switch-to-configuration restarts changed
+      # oneshots. Running it after an activation has rewritten a slot would
+      # bless a kernel that never booted, since kern_guid still names the slot
+      # this system started from rather than what is in it now.
+      restartIfChanged = false;
       serviceConfig = {
         Type = "oneshot";
         RemainAfterExit = true;
