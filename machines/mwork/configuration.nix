@@ -24,6 +24,7 @@
     spotify
     ssh-tpm-agent
     swaylock
+    diacraft
   ];
 
   hardware = {
