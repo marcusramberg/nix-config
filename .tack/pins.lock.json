@@ -112,9 +112,9 @@
     "type": "git",
     "url": "https://code.bas.es/fjordxy/fjord",
     "ref": "refs/heads/main",
-    "rev": "045996b108e490f366c5839cb27445b5cb7fff42",
-    "narHash": "sha256-ab9SXNAiKSiFcyJnkb2TpPrtEgO+lwupWzAFhNaVVMk=",
-    "lastModified": 1797375559
+    "rev": "d757d87c8343d3dc5022e95fa7d9d6847e174bd3",
+    "narHash": "sha256-dejCyiMiAUxk/BUfFgJNanqCZ+2b08+L0MZE7+HgjdQ=",
+    "lastModified": 1797415324
   },
   "flake-compat": {
     "type": "github",
