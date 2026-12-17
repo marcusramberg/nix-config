@@ -24,8 +24,7 @@ let
     main = {
       # sc-bar's lock screen; its pad types digits, like the login PIN.
       lock_on_blank = true;
-      wallpaper = "/etc/nixos/wallpaper/springchick-dark.webp";
-      wallpaper_light = "/etc/nixos/wallpaper/springchick-light.webp";
+      wallpaper = "/etc/nixos/wallpaper/fjord-phone.jpg";
     }
     // (
       {
