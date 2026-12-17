@@ -98,6 +98,7 @@
     };
   };
   profiles = {
+    agenix.secrets = [ "nixAccessTokens" ];
     dmsMobile.enable = true;
     myfonts.enable = true;
   };

@@ -39,6 +39,11 @@ in
 
     #
     initrd = {
+      luks.devices.root = {
+        device = "/dev/disk/by-partlabel/MCHROME_EMMC";
+        allowDiscards = true;
+      };
+
       kernelModules = [
         # CONFIG_SC_DISPCC_7180 is a module and udev has no reason to load it in
         # stage 1, so msm otherwise comes up with no display clocks.
@@ -58,6 +63,11 @@ in
         "cros_ec_dev"
         "pwm_cros_ec"
         "pwm_bl"
+        # The EC's clock. systemd-cryptsetup keeps the passphrase in the kernel
+        # keyring for 150s of wall-clock time so the greeter can sign in with
+        # it. Without an RTC stage 1 runs at systemd's build date, and the
+        # jump when stage 2 sets the clock expires the key on the spot.
+        "rtc_cros_ec"
         # Root is here, so do not leave it to udev modalias matching.
         "mmc_block"
         # dwc3 and xhci are built in and probe early, but dwc3 cannot initialise
@@ -97,6 +107,10 @@ in
         "mmc_block"
         # The detachable keyboard
         "usbhid"
+        # The gt7375p touchscreen, for the on-screen keyboard at the LUKS
+        # prompt when the keyboard is off.
+        "i2c_hid_of_goodix"
+        "hid_multitouch"
       ];
     };
 
@@ -134,9 +148,14 @@ in
   };
 
   fileSystems."/" = {
-    device = "/dev/disk/by-label/MCHROME_EMMC";
+    device = "/dev/mapper/root";
     fsType = "ext4";
-    options = [ "noatime" ];
+    options = [
+      "noatime"
+      # Wait indefinitely for the LUKS passphrase instead of dropping to
+      # emergency mode after the default 90s device timeout.
+      "x-systemd.device-timeout=0"
+    ];
   };
 
   hardware = {

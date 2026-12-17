@@ -112,9 +112,9 @@
     "type": "git",
     "url": "https://code.bas.es/fjordxy/fjord",
     "ref": "refs/heads/main",
-    "rev": "d757d87c8343d3dc5022e95fa7d9d6847e174bd3",
-    "narHash": "sha256-dejCyiMiAUxk/BUfFgJNanqCZ+2b08+L0MZE7+HgjdQ=",
-    "lastModified": 1797415324
+    "rev": "8c7b4832dfb73ea594220908dbfb038c3c64e236",
+    "narHash": "sha256-2zwQ1uRlRiP1OoEfZJAevZFfdyG5issTvkp3CKLqzqg=",
+    "lastModified": 1797542119
   },
   "flake-compat": {
     "type": "github",
@@ -219,9 +219,9 @@
     "type": "git",
     "url": "https://code.bas.es/marcus/plymouth-ng",
     "ref": "refs/heads/main",
-    "rev": "482d644cf9a5c38debe183145f3711f217985649",
-    "narHash": "sha256-VB9md7vTJPkJZVrYDVys4YFhFM8eBhkCI8axyt4KKUY=",
-    "lastModified": 1795274244
+    "rev": "9a28bc03fdb7e91f11896cffe3ba817d63f9ea27",
+    "narHash": "sha256-0PsuWapjZub6fYA8D5rOV7LGxCoyUu+913TSZKzPOWM=",
+    "lastModified": 1797539989
   },
   "pre-commit-hooks": {
     "type": "github",
