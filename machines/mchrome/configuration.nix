@@ -159,6 +159,9 @@ in
     power-profiles-daemon.enable = true;
     upower.enable = true;
     journald.settings.Journal.Storage = "persistent";
+    # springchick binds the power key itself: short blanks or wakes the panel,
+    # long powers off. logind's default powers off on the short press.
+    logind.settings.Login.HandlePowerKey = "ignore";
   };
 
   # Kryo 468 at 2.4GHz is not a build machine. Same arrangement as mpixel.
@@ -252,6 +255,21 @@ in
     user.services = {
       pipewire.environment.ALSA_CONFIG_UCM2 = ucmConf;
       wireplumber.environment.ALSA_CONFIG_UCM2 = ucmConf;
+      # springchick blanks the panel after 10 idle minutes and leaves it at
+      # that. It does not set logind's idle hint, so IdleAction never fires;
+      # it does speak ext-idle-notify.
+      swayidle = {
+        description = "Suspend on idle, on battery";
+        partOf = [ "graphical-session.target" ];
+        after = [ "graphical-session.target" ];
+        wantedBy = [ "graphical-session.target" ];
+        # swayidle runs its commands through `sh -c`.
+        path = [ pkgs.bash ];
+        serviceConfig = {
+          ExecStart = "${lib.getExe pkgs.swayidle} -w timeout 900 'systemd-ac-power || systemctl suspend'";
+          Restart = "on-failure";
+        };
+      };
     };
 
   };

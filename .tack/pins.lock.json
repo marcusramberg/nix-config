@@ -267,9 +267,9 @@
     "type": "git",
     "url": "https://code.bas.es/marcus/tee-fprintd",
     "ref": "refs/heads/main",
-    "rev": "403830c36414e2b5606871cb79ee9f27fa7086ce",
-    "narHash": "sha256-e9PYD+SEO5T6L+KMZIBD393isnWcZWcQRYww4xBhstw=",
-    "lastModified": 1797291428
+    "rev": "7098eaba7d73c7ab7f021af809a11285e3bf1082",
+    "narHash": "sha256-V5ff/KX7rqvfgTl9kZ0PCETw3aOneh8wKA9kao20OAs=",
+    "lastModified": 1797465182
   },
   "tfenv": {
     "type": "github",
