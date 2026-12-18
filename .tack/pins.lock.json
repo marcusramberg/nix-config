@@ -112,9 +112,9 @@
     "type": "git",
     "url": "https://code.bas.es/fjordxy/fjord",
     "ref": "refs/heads/main",
-    "rev": "ea4b5992ba72e2cc7e83b02ac1bc69937a9d809b",
-    "narHash": "sha256-/tinPyBtc3aa1On05Lb7fqQv1WOcOaRffYY8fyYpYvI=",
-    "lastModified": 1797618927
+    "rev": "3df3c1f536a62cf339f9668194430a02b7b4dda0",
+    "narHash": "sha256-8R0/zPwGvgKELkFux7TutJVbHMKvcaRqJgWKJRFEHYM=",
+    "lastModified": 1797633777
   },
   "flake-compat": {
     "type": "github",
@@ -242,9 +242,9 @@
     "type": "git",
     "url": "https://code.bas.es/marcus/springchick",
     "ref": "refs/heads/main",
-    "rev": "1053198223806fca9a85e010c49aad8312b5be0a",
-    "narHash": "sha256-N/PmsTRQxidDoBkjJTQiNHqbNe+9S8WZJf7n2Zu98OE=",
-    "lastModified": 1797616025
+    "rev": "a451e74ee0547864857a35074311a52a24ca747b",
+    "narHash": "sha256-ih1Tk8X+hUo/nfQROSAmopFhMmEGNTE9e8atXZktNXQ=",
+    "lastModified": 1797633695
   },
   "systems": {
     "type": "github",
