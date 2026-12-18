@@ -16,6 +16,7 @@ _: final: {
   gh-release-mono = final.callPackage ../packages/gh-release-mono { };
   gh-tidy = final.callPackage ../packages/gh-tidy { };
   hassmote = final.callPackage ../packages/hassmote { };
+  kitab = final.callPackage ../packages/kitab { };
   nfc-badge = final.callPackage ../packages/nfc-badge { };
   riff = final.callPackage ../packages/riff-client { };
   steamvr-linux-fixes = final.callPackage ../packages/steamvr-linux-fixes { };

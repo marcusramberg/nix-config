@@ -98,7 +98,10 @@
     };
   };
   profiles = {
-    agenix.secrets = [ "nixAccessTokens" ];
+    agenix.secrets = [
+      "nixAccessTokens"
+      "hackeriet-door"
+    ];
     dmsMobile.enable = true;
     myfonts.enable = true;
   };

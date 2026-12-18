@@ -24,6 +24,7 @@ let
 in
 {
   boot = {
+    kernelPackages = pkgs.linuxPackages_latest;
     loader.depthcharge = {
       enable = true;
       # depthcharge has no menu, so A/B is the only rollback : a kernel
@@ -173,6 +174,8 @@ in
 
   networking.networkmanager.enable = true;
 
+  environment.systemPackages = [ pkgs.kitab ];
+
   powerManagement.cpuFreqGovernor = "schedutil";
   services = {
     power-profiles-daemon.enable = true;
@@ -213,7 +216,7 @@ in
         natural_scroll = true;
       };
       xkb = {
-        layout = "no,us";
+        layout = "us,no";
       };
     };
   };
