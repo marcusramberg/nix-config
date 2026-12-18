@@ -23,7 +23,6 @@
     plexamp
     spotify
     ssh-tpm-agent
-    swaylock
     diacraft
   ];
 
@@ -54,15 +53,11 @@
       ];
     };
   };
-  # swaylock stays the locker, so fjordxy's own lock screen stands down.
+  # springchick's own sc-lock answers every lock (logind, the key below), so
+  # fjordxy's lock screen stands down rather than taking `[main] locker`.
   fjordxy.login.lock.enable = false;
   programs.springchick.settings = {
-    main = {
-      dpi = 1.1;
-      # swaylock answers every lock (logind, the key below), not sc-bar's
-      # PIN-only lock screen.
-      locker = "swaylock -f";
-    };
+    main.dpi = 1.1;
     # Builds run in terminals that are out of view; the background tier's
     # 30% of a core is a phone's battery saving.
     resources.apps.foot = "ignore";
@@ -97,8 +92,6 @@
     login.unixAuth = true;
     login.fprintAuth = false;
     kwallet.fprintAuth = true;
-    # Password, not a fingerprint wait, when unlocking.
-    swaylock.fprintAuth = false;
   };
 
   # Enable networking
