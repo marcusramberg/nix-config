@@ -264,3 +264,9 @@ url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz"
 
 [inputs.rex.follows]
 nixpkgs = "nixpkgs"
+
+[inputs.tb323fu-linux]
+url = "gh:joonhoekim/tb323fu-linux"
+
+[inputs.tb323fu-linux.follows]
+nixpkgs = "nixpkgs"

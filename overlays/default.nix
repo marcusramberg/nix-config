@@ -17,6 +17,7 @@ _: final: {
   gh-tidy = final.callPackage ../packages/gh-tidy { };
   hassmote = final.callPackage ../packages/hassmote { };
   kitab = final.callPackage ../packages/kitab { };
+  ltbox = final.callPackage ../packages/ltbox { };
   nfc-badge = final.callPackage ../packages/nfc-badge { };
   riff = final.callPackage ../packages/riff-client { };
   steamvr-linux-fixes = final.callPackage ../packages/steamvr-linux-fixes { };

@@ -28,6 +28,7 @@
     "springchick": "git+https://code.bas.es/marcus/springchick?ref=main",
     "systems": "github:nix-systems/default",
     "tack": "github:manic-systems/tack",
+    "tb323fu-linux": "github:joonhoekim/tb323fu-linux",
     "tee-fprintd": "git+https://code.bas.es/marcus/tee-fprintd?ref=main",
     "tfenv": "github:tfutils/tfenv",
     "theheck": "git+https://code.bas.es/marcus/theheck?ref=main",
@@ -112,9 +113,9 @@
     "type": "git",
     "url": "https://code.bas.es/fjordxy/fjord",
     "ref": "refs/heads/main",
-    "rev": "3df3c1f536a62cf339f9668194430a02b7b4dda0",
-    "narHash": "sha256-8R0/zPwGvgKELkFux7TutJVbHMKvcaRqJgWKJRFEHYM=",
-    "lastModified": 1797633777
+    "rev": "5284b4fa1338e281fc7e64b10db56bafee3f4ca3",
+    "narHash": "sha256-aphRGB4kJED5Zdf50HnYlDDhEcrCWy6EClBtBQx9nrU=",
+    "lastModified": 1798065200
   },
   "flake-compat": {
     "type": "github",
@@ -242,9 +243,9 @@
     "type": "git",
     "url": "https://code.bas.es/marcus/springchick",
     "ref": "refs/heads/main",
-    "rev": "a451e74ee0547864857a35074311a52a24ca747b",
-    "narHash": "sha256-ih1Tk8X+hUo/nfQROSAmopFhMmEGNTE9e8atXZktNXQ=",
-    "lastModified": 1797633695
+    "rev": "efd9edfcddc74ab404da57098647504dfca321e5",
+    "narHash": "sha256-B/wz74i+F/y6cZOcy0P+8OiKk3tNmSJwmJdb1aG77zc=",
+    "lastModified": 1798058167
   },
   "systems": {
     "type": "github",
@@ -261,6 +262,15 @@
     "rev": "9402a3b42d9638ab71c08a074e4755730ecb7a61",
     "narHash": "sha256-dxoyn56hF0karF5GHImcaacMRMTEgOBUMczB423ih1U=",
     "lastModified": 1796864130,
+    "public": true
+  },
+  "tb323fu-linux": {
+    "type": "github",
+    "owner": "joonhoekim",
+    "repo": "tb323fu-linux",
+    "rev": "39ab1c812b4d4d35b9e30f7d1ceba765caad4c3e",
+    "narHash": "sha256-3xpdqUipkitfGxUme7gisjoCCuDNDVrbijT4P8O36uM=",
+    "lastModified": 1797919278,
     "public": true
   },
   "tee-fprintd": {
