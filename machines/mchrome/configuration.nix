@@ -51,6 +51,10 @@ in
         "dispcc_sc7180"
         "gpucc_sc7180"
         "msm" # display controller and GPU
+        # From 7.x sc7180.dtsi gives the DSI controller a refgen-supply. The
+        # regulator is a module as well, and DSI does not probe without it,
+        # which leaves DPU waiting just as a missing panel does.
+        "qcom_refgen_regulator"
         # homestar's eDP bridge is parade,ps8640 on i2c@888000, not the
         # ti_sn65dsi86 other trogdor boards use.
         "i2c_qcom_geni"
@@ -145,6 +149,16 @@ in
           }
         );
       }
+      {
+        # The camera receiver. Not upstream; see the patch and camera.dts.
+        name = "camss-sc7180";
+        patch = ./camss-sc7180.patch;
+      }
+      {
+        # Without this the rear camera fails to start under libcamera.
+        name = "ov8856-get-fmt";
+        patch = ./ov8856-get-fmt.patch;
+      }
     ];
   };
 
@@ -167,6 +181,12 @@ in
     firmware = [ pkgs.firmware-google-trogdor ];
     bluetooth.enable = true;
     sensor.iio.enable = true;
+    deviceTree.overlays = [
+      {
+        name = "camera";
+        dtsFile = ./camera.dts;
+      }
+    ];
   };
 
   # 8GB of RAM and no swap partition on the stick.
@@ -174,7 +194,11 @@ in
 
   networking.networkmanager.enable = true;
 
-  environment.systemPackages = [ pkgs.kitab ];
+  environment.systemPackages = with pkgs; [
+    android-tools
+    kitab
+    ltbox
+  ];
 
   powerManagement.cpuFreqGovernor = "schedutil";
   services = {
@@ -184,6 +208,9 @@ in
     # springchick binds the power key itself: short blanks or wakes the panel,
     # long powers off. logind's default powers off on the short press.
     logind.settings.Login.HandlePowerKey = "ignore";
+    # uaccess on Qualcomm 9008 (EDL) and the Lenovo and Google adb ids, and
+    # it keeps ModemManager from probing the EDL serial port.
+    udev.packages = [ pkgs.ltbox ];
   };
 
   # Kryo 468 at 2.4GHz is not a build machine. Same arrangement as mpixel.
@@ -214,6 +241,7 @@ in
         dpi = lib.mkForce 1.3;
         layout = lib.mkDefault "auto";
         natural_scroll = true;
+        lock_on_blank = true;
       };
       xkb = {
         layout = "us,no";
@@ -314,4 +342,7 @@ in
   # ramoops covers the kernel; this covers userspace.
 
   system.stateVersion = "26.05";
+  virtualisation = {
+    docker.enable = true;
+  };
 }

@@ -1,0 +1,333 @@
+// Cameras for homestar. Mainline describes neither the sc7180 camera
+// subsystem nor this board's sensors, so all of it is here. The camss node
+// needs camss-sc7180.patch; everything else has a driver already.
+//
+// The sensors were identified by reading their ID registers. Wiring is from
+// sc7180-trogdor-mipi-camera.dtsi in the ChromeOS kernel and agrees with the
+// line names mainline carries for homestar:
+//
+//            sensor    bus          clock          reset    enable   receiver
+//   front    OV5675    i2c-bus@0    MCLK0 gpio13   gpio30   gpio6    CSIPHY0
+//   rear     OV8856    i2c-bus@1    MCLK1 gpio14   gpio29   gpio7    CSIPHY1
+//
+// ChromeOS keeps lane counts and lane order in closed userspace. The front
+// sensor only does two lanes. Four lanes for the rear one, and straight lane
+// order for both, were guesses; both sensors deliver frames this way.
+//
+// Not described: the EEPROMs (0x50 front, 0x58 rear) and the rear autofocus
+// actuator at 0x0c, which is a dw9714 or a dw9768.
+
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/clock/qcom,camcc-sc7180.h>
+#include <dt-bindings/clock/qcom,gcc-sc7180.h>
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/interconnect/qcom,sc7180.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+
+/ {
+	// NixOS applies an overlay only to device trees it is compatible with.
+	compatible = "google,homestar";
+};
+
+&tlmm {
+	cci0_default: cci0-default-state {
+		pins = "gpio17", "gpio18";
+		function = "cci_i2c";
+		drive-strength = <2>;
+		bias-pull-up;
+	};
+
+	cci1_default: cci1-default-state {
+		pins = "gpio19", "gpio20";
+		function = "cci_i2c";
+		drive-strength = <2>;
+		bias-pull-up;
+	};
+
+	uf_cam_default: uf-cam-default-state {
+		mclk-pins {
+			pins = "gpio13";
+			function = "cam_mclk";
+			drive-strength = <2>;
+			bias-disable;
+		};
+
+		reset-pins {
+			pins = "gpio30";
+			function = "gpio";
+			drive-strength = <2>;
+			bias-disable;
+		};
+	};
+
+	wf_cam_default: wf-cam-default-state {
+		mclk-pins {
+			pins = "gpio14";
+			function = "cam_mclk";
+			drive-strength = <2>;
+			bias-disable;
+		};
+
+		reset-pins {
+			pins = "gpio29";
+			function = "gpio";
+			drive-strength = <2>;
+			bias-disable;
+		};
+	};
+};
+
+&soc {
+	// Register block, interrupt and clocks are the same in the ChromeOS
+	// tree and in the out-of-tree sc7180 camss port. The driver has no
+	// sc7180 entry; the msm8996 fallback selects the same v2 controller
+	// sdm845 uses, and it enables whatever clocks are listed here.
+	cci@ac4a000 {
+		compatible = "qcom,sc7180-cci", "qcom,msm8996-cci";
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		reg = <0 0x0ac4a000 0 0x1000>;
+		interrupts = <GIC_SPI 468 IRQ_TYPE_EDGE_RISING>;
+		power-domains = <&camcc TITAN_TOP_GDSC>;
+
+		clocks = <&camcc CAM_CC_CAMNOC_AXI_CLK>,
+			 <&camcc CAM_CC_SOC_AHB_CLK>,
+			 <&camcc CAM_CC_SLOW_AHB_CLK_SRC>,
+			 <&camcc CAM_CC_CPAS_AHB_CLK>,
+			 <&camcc CAM_CC_CCI_0_CLK>,
+			 <&camcc CAM_CC_CCI_0_CLK_SRC>;
+		clock-names = "camnoc_axi",
+			      "soc_ahb",
+			      "slow_ahb_src",
+			      "cpas_ahb",
+			      "cci",
+			      "cci_src";
+
+		assigned-clocks = <&camcc CAM_CC_CAMNOC_AXI_CLK>,
+				  <&camcc CAM_CC_CCI_0_CLK>;
+		assigned-clock-rates = <80000000>, <37500000>;
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&cci0_default &cci1_default>;
+
+		i2c-bus@0 {
+			reg = <0>;
+			clock-frequency = <100000>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			camera@36 {
+				compatible = "ovti,ov5675";
+				reg = <0x36>;
+
+				// The driver's PLL settings are for 19.2 MHz.
+				// ChromeOS runs the sensors at 24 MHz.
+				clocks = <&camcc CAM_CC_MCLK0_CLK>;
+				assigned-clocks = <&camcc CAM_CC_MCLK0_CLK>;
+				assigned-clock-rates = <19200000>;
+				// The MCLK outputs stay off, and enabling one
+				// fails, unless the Titan domain is up.
+				power-domains = <&camcc TITAN_TOP_GDSC>;
+
+				// The core supply is made on the module.
+				avdd-supply = <&pp2800_uf_cam>;
+				dovdd-supply = <&pp1800_uf_cam>;
+
+				reset-gpios = <&tlmm 30 GPIO_ACTIVE_LOW>;
+				pinctrl-names = "default";
+				pinctrl-0 = <&uf_cam_default>;
+
+				orientation = <0>;
+
+				port {
+					ov5675_ep: endpoint {
+						link-frequencies = /bits/ 64 <450000000>;
+						data-lanes = <1 2>;
+						remote-endpoint = <&csiphy0_ep>;
+					};
+				};
+			};
+		};
+
+		i2c-bus@1 {
+			reg = <1>;
+			clock-frequency = <100000>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			camera@10 {
+				compatible = "ovti,ov8856";
+				reg = <0x10>;
+
+				clocks = <&camcc CAM_CC_MCLK1_CLK>;
+				clock-names = "xvclk";
+				assigned-clocks = <&camcc CAM_CC_MCLK1_CLK>;
+				assigned-clock-rates = <19200000>;
+				power-domains = <&camcc TITAN_TOP_GDSC>;
+
+				avdd-supply = <&pp2800_wf_cam>;
+				dovdd-supply = <&pp1800_wf_cam>;
+
+				reset-gpios = <&tlmm 29 GPIO_ACTIVE_LOW>;
+				pinctrl-names = "default";
+				pinctrl-0 = <&wf_cam_default>;
+
+				orientation = <1>;
+
+				port {
+					ov8856_ep: endpoint {
+						link-frequencies = /bits/ 64
+							<360000000 180000000>;
+						data-lanes = <1 2 3 4>;
+						remote-endpoint = <&csiphy1_ep>;
+					};
+				};
+			};
+		};
+	};
+
+	// From the out-of-tree port's sc7180.dtsi, checked against
+	// sc7180-camera.dtsi in the ChromeOS kernel, which has 461 rather
+	// than 448 for csiphy3 and edge interrupts throughout.
+	camss@acb3000 {
+		compatible = "qcom,sc7180-camss";
+
+		reg = <0 0x0acb3000 0 0x1000>,
+		      <0 0x0acba000 0 0x1000>,
+		      <0 0x0acc8000 0 0x1000>,
+		      <0 0x0ac65000 0 0x1000>,
+		      <0 0x0ac66000 0 0x1000>,
+		      <0 0x0ac67000 0 0x1000>,
+		      <0 0x0ac68000 0 0x1000>,
+		      <0 0x0acaf000 0 0x4000>,
+		      <0 0x0acb6000 0 0x4000>,
+		      <0 0x0acc4000 0 0x4000>;
+		reg-names = "csid0",
+			    "csid1",
+			    "csid2",
+			    "csiphy0",
+			    "csiphy1",
+			    "csiphy2",
+			    "csiphy3",
+			    "vfe0",
+			    "vfe1",
+			    "vfe_lite";
+
+		interrupts = <GIC_SPI 464 IRQ_TYPE_EDGE_RISING>,
+			     <GIC_SPI 466 IRQ_TYPE_EDGE_RISING>,
+			     <GIC_SPI 473 IRQ_TYPE_EDGE_RISING>,
+			     <GIC_SPI 477 IRQ_TYPE_EDGE_RISING>,
+			     <GIC_SPI 478 IRQ_TYPE_EDGE_RISING>,
+			     <GIC_SPI 479 IRQ_TYPE_EDGE_RISING>,
+			     <GIC_SPI 461 IRQ_TYPE_EDGE_RISING>,
+			     <GIC_SPI 465 IRQ_TYPE_EDGE_RISING>,
+			     <GIC_SPI 467 IRQ_TYPE_EDGE_RISING>,
+			     <GIC_SPI 472 IRQ_TYPE_EDGE_RISING>;
+		interrupt-names = "csid0",
+				  "csid1",
+				  "csid2",
+				  "csiphy0",
+				  "csiphy1",
+				  "csiphy2",
+				  "csiphy3",
+				  "vfe0",
+				  "vfe1",
+				  "vfe_lite";
+
+		clocks = <&camcc CAM_CC_CAMNOC_AXI_CLK>,
+			 <&camcc CAM_CC_CPAS_AHB_CLK>,
+			 <&camcc CAM_CC_IFE_0_CSID_CLK>,
+			 <&camcc CAM_CC_IFE_1_CSID_CLK>,
+			 <&camcc CAM_CC_IFE_LITE_CSID_CLK>,
+			 <&camcc CAM_CC_CSIPHY0_CLK>,
+			 <&camcc CAM_CC_CSI0PHYTIMER_CLK>,
+			 <&camcc CAM_CC_CSIPHY1_CLK>,
+			 <&camcc CAM_CC_CSI1PHYTIMER_CLK>,
+			 <&camcc CAM_CC_CSIPHY2_CLK>,
+			 <&camcc CAM_CC_CSI2PHYTIMER_CLK>,
+			 <&camcc CAM_CC_CSIPHY3_CLK>,
+			 <&camcc CAM_CC_CSI3PHYTIMER_CLK>,
+			 <&gcc GCC_CAMERA_AHB_CLK>,
+			 <&gcc GCC_CAMERA_HF_AXI_CLK>,
+			 <&camcc CAM_CC_SOC_AHB_CLK>,
+			 <&camcc CAM_CC_IFE_0_AXI_CLK>,
+			 <&camcc CAM_CC_IFE_0_CLK>,
+			 <&camcc CAM_CC_IFE_0_CPHY_RX_CLK>,
+			 <&camcc CAM_CC_IFE_1_AXI_CLK>,
+			 <&camcc CAM_CC_IFE_1_CLK>,
+			 <&camcc CAM_CC_IFE_1_CPHY_RX_CLK>,
+			 <&camcc CAM_CC_IFE_LITE_CLK>,
+			 <&camcc CAM_CC_IFE_LITE_CPHY_RX_CLK>;
+		clock-names = "camnoc_axi",
+			      "cpas_ahb",
+			      "csi0",
+			      "csi1",
+			      "csi2",
+			      "csiphy0",
+			      "csiphy0_timer",
+			      "csiphy1",
+			      "csiphy1_timer",
+			      "csiphy2",
+			      "csiphy2_timer",
+			      "csiphy3",
+			      "csiphy3_timer",
+			      "gcc_camera_ahb",
+			      "gcc_camera_axi",
+			      "soc_ahb",
+			      "vfe0_axi",
+			      "vfe0",
+			      "vfe0_cphy_rx",
+			      "vfe1_axi",
+			      "vfe1",
+			      "vfe1_cphy_rx",
+			      "vfe_lite",
+			      "vfe_lite_cphy_rx";
+
+		iommus = <&apps_smmu 0x820 0x0>,
+			 <&apps_smmu 0x840 0x0>,
+			 <&apps_smmu 0x860 0x0>;
+
+		interconnects = <&gem_noc MASTER_APPSS_PROC 0 &config_noc SLAVE_CAMERA_CFG 0>,
+				<&camnoc_virt MASTER_CAMNOC_HF0_UNCOMP 0 &camnoc_virt SLAVE_CAMNOC_UNCOMP 0>,
+				<&camnoc_virt MASTER_CAMNOC_HF1_UNCOMP 0 &camnoc_virt SLAVE_CAMNOC_UNCOMP 0>,
+				<&camnoc_virt MASTER_CAMNOC_SF_UNCOMP 0 &camnoc_virt SLAVE_CAMNOC_UNCOMP 0>;
+		interconnect-names = "cam_ahb",
+				     "cam_hf_0_camnoc",
+				     "cam_hf_1_camnoc",
+				     "cam_sf_camnoc";
+
+		power-domains = <&camcc IFE_0_GDSC>,
+				<&camcc IFE_1_GDSC>,
+				<&camcc TITAN_TOP_GDSC>;
+		power-domain-names = "ife0", "ife1", "top";
+
+		vdda-phy-supply = <&vdda_mipi_csi0_0p9>;
+		vdda-pll-supply = <&vdda_csi0_1p25>;
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+
+				csiphy0_ep: endpoint {
+					data-lanes = <0 1>;
+					remote-endpoint = <&ov5675_ep>;
+				};
+			};
+
+			port@1 {
+				reg = <1>;
+
+				csiphy1_ep: endpoint {
+					data-lanes = <0 1 2 3>;
+					remote-endpoint = <&ov8856_ep>;
+				};
+			};
+		};
+	};
+};

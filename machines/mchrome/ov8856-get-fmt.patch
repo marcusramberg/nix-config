@@ -1,0 +1,29 @@
+media: i2c: ov8856: report the selected bus format
+
+Not upstream. The sensor offers its modes in two Bayer orders and
+set_fmt remembers which one was asked for. get_fmt then looks the order up
+from the code the caller passed in, which is not an input: link validation
+passes zero, so the driver answers with the mode's default order and
+forgets the selection. With a receiver configured for the other order the
+link fails validation and streaming stops with EPIPE, which is what
+libcamera runs into, since it picks SBGGR10 for modes that default to
+SGRBG10.
+
+--- a/drivers/media/i2c/ov8856.c
++++ b/drivers/media/i2c/ov8856.c
+@@ -2178,11 +2178,13 @@
+ 	struct ov8856 *ov8856 = to_ov8856(sd);
+ 
+ 	mutex_lock(&ov8856->mutex);
+-	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY)
++	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY) {
+ 		fmt->format = *v4l2_subdev_state_get_format(sd_state,
+ 							    fmt->pad);
+-	else
++	} else {
++		fmt->format.code = ov8856_mbus_codes[ov8856->cur_mbus_index];
+ 		ov8856_update_pad_format(ov8856, ov8856->cur_mode, &fmt->format);
++	}
+ 
+ 	mutex_unlock(&ov8856->mutex);
+ 
