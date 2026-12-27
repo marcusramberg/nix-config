@@ -14,10 +14,12 @@
 # - Folder macros (gi/gd/gs/gt/gf) omitted: the notmuch sidebar already
 #   handles folder switching.
 # - The DSUSP bashrc wrapper for ^Y is omitted (fish shell).
+# - No 'bind ... g noop': contrib vim-keys.rc already makes g a prefix, and
+#   rebinding it drops its gg/gt/gT with an alias warning per menu.
 
 # Navigation
-bind index,pager,attach g noop
-bind index gT noop
+unbind index,pager gt
+unbind index,pager gT
 unbind index,pager dd
 unbind index,pager dt
 unbind index,pager dT

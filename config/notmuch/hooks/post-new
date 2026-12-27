@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Tag rules for the mstudio maildir. Notmuch runs this after `notmuch new`
+# Tag rules for the multron maildir. Notmuch runs this after `notmuch new`
 # has imported mail, and mbsync's systemd timer is what runs `notmuch new`
-# (services.mbsync.postExec in machines/mstudio/email.nix).
+# (services.mbsync.postExec in machines/multron/email.nix).
 #
 # Deliberately outside nix: a rule change is then one `notmuch new` away
 # instead of a system rebuild. The sidebar entries that show these tags stay
