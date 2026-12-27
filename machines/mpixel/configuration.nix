@@ -52,6 +52,7 @@
       autoconnect = true;
     };
     gsm.apn = "internet";
+    gsm.home-only = true;
     ipv4.method = "auto";
     ipv6.method = "auto";
   };
@@ -64,7 +65,7 @@
       {
         system = "aarch64-linux";
         sshUser = "marcus";
-        hostName = "mstudio";
+        hostName = "multron";
         protocol = "ssh-ng";
         supportedFeatures = [
           "kvm"

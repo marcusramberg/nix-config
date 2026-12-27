@@ -82,7 +82,7 @@
       {
         system = "aarch64-linux";
         sshUser = "marcus";
-        hostName = "mstudio";
+        hostName = "multron";
         protocol = "ssh-ng";
         supportedFeatures = [
           "kvm"

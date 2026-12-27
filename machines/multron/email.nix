@@ -14,6 +14,27 @@ let
   # https://ryanlue.com/posts/2017-05-21-mutt-the-vim-way
   vimBindings = ../../config/neomutt/vim-bindings.rc;
 
+  # Builds the git send-email command for answering a mail; see the gr macro.
+  gitReplyArgs = ../../config/neomutt/git-reply-args.py;
+
+  # ncurses takes 24-bit support from terminfo's colour count, not $COLORTERM,
+  # and truecolor terminals mostly still advertise colors#256 (xterm-rex,
+  # xterm-kitty, ...) - every "color #rrggbb" in the theme is then an error.
+  # Same workaround as home/tmux.nix: borrow xterm-direct for neomutt.
+  neomutt = pkgs.symlinkJoin {
+    inherit (pkgs.neomutt) pname version;
+    paths = [ pkgs.neomutt ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      wrapProgram $out/bin/neomutt --run '
+        case "$COLORTERM" in
+          truecolor | 24bit)
+            [ "$(${pkgs.ncurses}/bin/tput colors 2>/dev/null)" = 16777216 ] || export TERM=xterm-direct
+            ;;
+        esac'
+    '';
+  };
+
   # Sidebar mailboxes. The tags they filter on are assigned by
   # config/notmuch/hooks/post-new, which is kept out of nix on purpose so that
   # retagging mail is one `notmuch new` away, not a system rebuild.
@@ -138,8 +159,15 @@ in
   programs = {
     mbsync.enable = true;
     msmtp.enable = true;
+    # home-manager already writes a [sendemail "means"] identity that hands
+    # the mail to msmtp; make it the one git send-email uses by default.
+    git.settings.sendemail.identity = "means";
+    # git send-email goes around neomutt, so nothing is filed in "Sent
+    # Messages"; the blind copy puts sent patches in their thread instead.
+    git.settings.sendemail.means.bcc = "marcus@means.no";
     neomutt = {
       enable = true;
+      package = neomutt;
       vimKeys = true;
       sidebar = {
         enable = true;
@@ -150,6 +178,7 @@ in
       extraConfig = ''
         source ${nordWave}
         source ${vimBindings}
+        macro index,pager gr "<pipe-message>${pkgs.python3}/bin/python3 ${gitReplyArgs} marcus@means.no<enter>" "show and copy the git send-email command for a reply"
         set spoolfile = "notmuch://?query=${lib.escapeURL inboxQuery}"
       '';
       settings = {

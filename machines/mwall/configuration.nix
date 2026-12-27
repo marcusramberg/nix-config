@@ -58,7 +58,6 @@
           balance roundrobin
           default-server inter 10s downinter 5s
           server mhub 192.168.86.20:6443 check
-          server mstudio 192.168.86.21:6443 check
           server mbox 192.168.86.22:6443 check
       '';
     };

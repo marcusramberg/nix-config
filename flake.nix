@@ -41,12 +41,6 @@
             };
           };
           machines = {
-            mstudio = mkDesktopHost "mstudio" {
-              extraModules = [
-                inputs.apple-silicon-support.nixosModules.apple-silicon-support
-              ];
-              system = "aarch64-linux";
-            };
             multron = mkDesktopHost "multron" {
               extraModules = [
                 inputs.apple-silicon-support.nixosModules.apple-silicon-support
@@ -80,6 +74,11 @@
             mchrome = mkDesktopHost "mchrome" {
               system = "aarch64-linux";
               shell = "fjordxy";
+            };
+            mlegion = mkDesktopHost "mlegion" {
+              system = "aarch64-linux";
+              shell = "fjordxy";
+              extraModules = [ inputs.tb323fu-linux.nixosModules.default ];
             };
             mpixel = mkNixHost "mpixel" {
               system = "aarch64-linux";
