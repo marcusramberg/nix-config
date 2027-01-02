@@ -1386,6 +1386,9 @@ let
         }:
         let
           raw = import (flakeDir + "/flake.nix");
+          # flakes also lock inputs named only as outputs arguments (registry lookups)
+          declared =
+            (if upLock == null then { } else upLock.nodes.${nodeName}.inputs or { }) // (raw.inputs or { });
 
           # project follows onto each side, keep only names that side has
           # bare follow reaches both; `flake:`/`tack:` reaches just one
@@ -1393,7 +1396,7 @@ let
             dir = flakeDir;
             inherit omit levelFollows deepFollows;
           };
-          flakeLevel = intersectAttrs (raw.inputs or { }) (followNodesForSide {
+          flakeLevel = intersectAttrs declared (followNodesForSide {
             side = "flake";
             policy = levelFollows;
           });
@@ -1406,7 +1409,7 @@ let
               deepFollows
               omit
               ;
-            rawInputs = raw.inputs or { };
+            rawInputs = declared;
             levelOverrides = flakeLevel;
             selfFollowed = levelFollows.selfFollowed or [ ];
             rootInputs = if rootInputs == null then callerNodes else rootInputs;
