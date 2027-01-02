@@ -1,0 +1,88 @@
+--- a/src/server/event.rs	2026-12-28 10:39:18.730432710 +0100
++++ b/src/server/event.rs	2026-12-28 12:06:43.586236077 +0100
+@@ -302,8 +302,19 @@
+             let window = *window;
+             let x = (pending.x.max(0) as f64 * scale_factor.0) as i32 + window_data.output_offset.x;
+             let y = (pending.y.max(0) as f64 * scale_factor.0) as i32 + window_data.output_offset.y;
++            // A fullscreen window has to cover the X screen to the pixel, or Wine
++            // takes it for an ordinary window and asks to leave fullscreen. The
++            // configure is in whole logical pixels, so cutting the product falls
++            // a pixel short at a fractional scale.
++            // shortcut: rounding is exact while the scale is under 3 or so; take
++            // the output's size here if a panel ever lands a pixel off.
++            let fullscreen = matches!(role, SurfaceRole::Toplevel(Some(t)) if t.fullscreen);
++            let to_x = |logical: i32| {
++                let px = logical as f64 * scale_factor.0;
++                (if fullscreen { px.round() } else { px }) as u16
++            };
+             let width = if pending.width > 0 {
+-                (pending.width as f64 * scale_factor.0) as u16
++                to_x(pending.width)
+             } else {
+                 window_data.attrs.dims.width
+             };
+@@ -319,7 +330,7 @@
+                         }
+                     }
+                 }
+-                (logical_height as f64 * scale_factor.0) as u16
++                to_x(logical_height)
+             } else {
+                 window_data.attrs.dims.height
+             };
+@@ -1065,7 +1076,7 @@
+     pub y: i32,
+     pub width: i32,
+     pub height: i32,
+-    rotated_90: bool,
++    pub rotated_90: bool,
+ }
+ 
+ impl Default for OutputDimensions {
+@@ -1190,7 +1201,7 @@
+             subpixel,
+             make,
+             model,
+-            transform,
++            transform: _,
+         } => {
+             server.geometry(
+                 x,
+@@ -1200,7 +1211,9 @@
+                 convert_wenum(*subpixel),
+                 make.clone(),
+                 model.clone(),
+-                convert_wenum(*transform),
++                // The compositor turns the picture; an X client told of the turn
++                // sizes itself for the panel as mounted.
++                wayland_server::protocol::wl_output::Transform::Normal,
+             );
+         }
+         OutputDimensionsSource::Xdg => {
+@@ -1294,7 +1307,7 @@
+                     convert_wenum(subpixel),
+                     make,
+                     model,
+-                    convert_wenum(transform),
++                    wayland_server::protocol::wl_output::Transform::Normal,
+                 );
+                 dimensions.rotated_90 = transform.into_result().is_ok_and(|t| {
+                     matches!(
+--- a/src/server/mod.rs	2026-12-28 10:50:19.103186678 +0100
++++ b/src/server/mod.rs	2026-12-28 10:50:19.116755170 +0100
+@@ -1420,7 +1420,14 @@
+ 
+             let (width, height) = (window_data.attrs.dims.width, window_data.attrs.dims.height);
+             for (_, dimensions) in self.world.query::<&OutputDimensions>().iter() {
+-                if dimensions.width == width as i32 && dimensions.height == height as i32 {
++                // The mode is the panel's as mounted; a window covering a turned
++                // output has its sides the other way round.
++                let (w, h) = if dimensions.rotated_90 {
++                    (dimensions.height, dimensions.width)
++                } else {
++                    (dimensions.width, dimensions.height)
++                };
++                if w == width as i32 && h == height as i32 {
+                     fullscreen = true;
+                     popup_for = None;
+                     break;

@@ -43,6 +43,8 @@ let
   '';
 in
 {
+  imports = [ ./nillkin-pad.nix ];
+
   boot = {
     initrd.enable = false;
     kernelPackages = pkgs.linuxPackagesFor kernel;
@@ -58,19 +60,17 @@ in
   };
 
   fileSystems."/" = {
-    # The installer's name for the root partition on the microSD card.
-    device = "/dev/disk/by-partlabel/baldur-root-sd";
+    # The partition behind userdata on the internal storage. The boot image
+    # starts it before the microSD card's baldur-root-sd.
+    device = "/dev/disk/by-partlabel/baldur-root";
     fsType = "ext4";
-    options = [
-      "noatime"
-      # The image is written into a larger partition.
-      "x-systemd.growfs"
-    ];
+    options = [ "noatime" ];
   };
 
   hardware = {
     firmware = [ firmwareLinks ];
     bluetooth.enable = true;
+    keyboard.dual-caps.enable = true;
   };
 
   networking = {
@@ -123,6 +123,8 @@ in
   # `[main] locker`.
   fjordxy.login.lock.enable = false;
 
+  programs.fjordxy.bundles.artcraft.enable = true;
+
   programs.springchick = {
     enable = true;
     osk.enable = true;
@@ -130,7 +132,9 @@ in
       main = {
         # 3040x1904 on 8.8 inches.
         dpi = 2.25;
-        layout = lib.mkDefault "auto";
+        # Columns on its side, the deck upright. "auto" goes by the panel as
+        # mounted, which is upright, and never leaves the deck.
+        layout = "hybrid";
         natural_scroll = true;
         lock_on_blank = true;
       };
@@ -140,6 +144,43 @@ in
     };
   };
 
+  # Valve's arm64 Steam client; nixpkgs' steam is the x86 one. The kernel uses
+  # 4K pages, so it runs on the host with no virtual machine.
+  nixpkgs.overlays = [ inputs.steam-arm64-nix.overlays.default ];
+  programs.steam-arm64 = {
+    enable = true;
+    # The kernel is a stub with no configuration for the module to read.
+    pageSize = 4096;
+    # FEX for x86 games, and for the x86 Proton that Steam gives a Windows
+    # game unless Proton (ARM64) is chosen for it.
+    hostBinfmt = true;
+    # steam-arm64-gamescope: Big Picture inside gamescope, as a window.
+    gamescopeSession.enable = true;
+  };
+  hardware.steam-hardware.enable = true;
+  # The x86 Proton looks for the x86 steamclient.so here and stops with an
+  # assertion in steam.exe without it. The arm64 client links only its own.
+  systemd.user.tmpfiles.rules = [
+    "d %h/.steam 0755 - - -"
+    "L+ %h/.steam/sdk64 - - - - %h/.local/share/Steam/linux64"
+    "L+ %h/.steam/sdk32 - - - - %h/.local/share/Steam/linux32"
+  ];
+
+  # Steam and most games are X11 programs, and springchick has no Xwayland.
+  # Patched to keep the output's turn from X: Wine passes a turned display
+  # on, and a Unity game then sizes its picture for the panel upright, a
+  # square with the sides cut off. And to make a window that covers the
+  # turned output fullscreen, as one covering an upright output already is,
+  # and to size a fullscreen window to the X screen's last pixel: one short
+  # and Wine asks to leave fullscreen again (Balatro).
+  systemd.packages = [
+    (pkgs.xwayland-satellite.overrideAttrs (old: {
+      patches = old.patches or [ ] ++ [ ./xwayland-satellite-upright.patch ];
+    }))
+  ];
+  systemd.user.services.xwayland-satellite.wantedBy = [ "graphical-session.target" ];
+  environment.sessionVariables.DISPLAY = ":0";
+
   # fjordxy's login signs in with the disk passphrase the initrd asked for.
   # There is neither here, so every boot would stop at its sign-in screen,
   # which takes a physical keyboard only. greetd signs in once per boot
@@ -148,6 +189,15 @@ in
     inherit (config.fjordxy.login) user;
     command = "${lib.getExe' config.systemd.package "systemd-cat"} --identifier=fjordxy-session ${config.fjordxy.login.session}";
   };
+
+  # springchick's keyboard taps through feedbackd, started from the session
+  # bus. Not programs.feedbackd: its udev rules also take the ring and torch
+  # LEDs, which tb323fu-linux's helper drives. The user is in input, so the
+  # motors need only the mark feedbackd looks for.
+  services.dbus.packages = [ pkgs.feedbackd ];
+  services.udev.extraRules = ''
+    SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="aw86927-haptics", ENV{FEEDBACKD_TYPE}="vibra"
+  '';
 
   # springchick binds the power key itself: short blanks or wakes the panel,
   # long powers off. logind's default powers off on the short press.

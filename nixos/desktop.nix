@@ -170,6 +170,26 @@ in
         };
       }
 
+      # Mozilla serves Firefox no Widevine on aarch64 Linux. It loads Chrome's
+      # from MOZ_GMP_PATH once the prefs say that version is installed.
+      (lib.mkIf pkgs.stdenv.hostPlatform.isAarch64 {
+        environment.sessionVariables.MOZ_GMP_PATH = "${pkgs.widevine-cdm}/gmp-widevinecdm/system-installed";
+        home-manager.users.marcus.programs.firefox.policies.Preferences =
+          lib.mapAttrs
+            (_: Value: {
+              inherit Value;
+              Status = "locked";
+            })
+            {
+              "media.gmp-widevinecdm.version" = "system-installed";
+              "media.gmp-widevinecdm.visible" = true;
+              "media.gmp-widevinecdm.enabled" = true;
+              "media.gmp-widevinecdm.autoupdate" = false;
+              "media.eme.enabled" = true;
+              "media.eme.encrypted-media-encryption-scheme.enabled" = true;
+            };
+      })
+
       (lib.mkIf (cfg.shell == "dux") {
         boot.plymouth = {
           theme = lib.mkForce "fjordxy";

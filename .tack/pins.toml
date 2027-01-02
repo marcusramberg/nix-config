@@ -270,3 +270,10 @@ url = "gh:joonhoekim/tb323fu-linux"
 
 [inputs.tb323fu-linux.follows]
 nixpkgs = "nixpkgs"
+
+[inputs.steam-arm64-nix]
+url = "gh:Daaboulex/steam-arm64-nix"
+
+[inputs.steam-arm64-nix.follows]
+nixpkgs = "nixpkgs"
+flake-parts = "flake-parts"
