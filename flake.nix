@@ -78,7 +78,10 @@
             mlegion = mkDesktopHost "mlegion" {
               system = "aarch64-linux";
               shell = "fjordxy";
-              extraModules = [ inputs.tb323fu-linux.nixosModules.default ];
+              extraModules = [
+                inputs.tb323fu-linux.nixosModules.default
+                inputs.steam-arm64-nix.nixosModules.default
+              ];
             };
             mpixel = mkNixHost "mpixel" {
               system = "aarch64-linux";

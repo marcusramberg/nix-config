@@ -47,13 +47,8 @@
     music-assistant-desktop
     orca-slicer
 
-    # crafts
+    # Not in nixpkgs, so not in fjordxy's artcraft bundle.
     diacraft
-    filmcraft
-    lightcraft
-    photocraft
-    solidcraft
-    vectorcraft
   ];
 
   fileSystems = {
@@ -146,6 +141,7 @@
     };
   };
   programs = {
+    fjordxy.bundles.artcraft.enable = true;
     # shared ccache for ARM kernel/device builds (see sandbox-paths above)
     obs-studio = {
       enable = true;

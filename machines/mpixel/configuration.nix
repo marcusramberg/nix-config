@@ -37,6 +37,8 @@
         enable = true;
         modemManager = true;
       };
+      # For the suspend hang: /sys/power/pm_test and pm_print_times. Drop again after.
+      powerDebug.enable = true;
       sensors.enable = true;
       wifi.enable = true;
     };
