@@ -6,6 +6,7 @@ let
 in
 _: final: {
 
+  beifahrer = final.callPackage ../packages/beifahrer { };
   charon = final.callPackage ../packages/charon { };
   cosmic-camera = final.callPackage ../packages/cosmic-camera { };
   diacraft = final.callPackage ../packages/diacraft { };

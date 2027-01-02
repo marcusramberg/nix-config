@@ -15,6 +15,7 @@
   documentation.nixos.enable = false;
   environment = {
     systemPackages = with pkgs; [
+      beifahrer # also its polkit action
       hunspell
       hunspellDicts.en-us
       nfc-badge
@@ -69,6 +70,8 @@
     keyboard.dual-caps.swapAlt.enable = true;
   };
   systemd = {
+    # beifahrerd, started over D-Bus by the app
+    packages = [ pkgs.beifahrer ];
     services.tee-fprintd = {
       after = [ "focal32-load.service" ];
       environment.TEE_FPRINTD_DEBUG = "1";
@@ -107,6 +110,7 @@
   };
   programs.stoandl.enable = true;
   services = {
+    dbus.packages = [ pkgs.beifahrer ];
     desktopManager = {
       gnome.enable = true;
     };
